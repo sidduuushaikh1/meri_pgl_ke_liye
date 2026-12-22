@@ -1,0 +1,7 @@
+Apne favorite Bollywood romantic MP3 songs is folder mein daalein!
+Example:
+- song1.mp3 (e.g. Kesariya / Raataan Lambiyan / Tum Hi Ho)
+- song2.mp3
+- song3.mp3
+
+Phir assets/js/music.js mein songs list ka title, artist aur file path update kar dein.

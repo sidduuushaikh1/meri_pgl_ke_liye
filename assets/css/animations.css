@@ -1,0 +1,72 @@
+@keyframes floatUp {
+  0% { transform: translateY(105vh) scale(0.7); opacity: 0; }
+  15% { opacity: 0.55; }
+  85% { opacity: 0.35; }
+  100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  user-select: none;
+  animation: floatUp linear forwards;
+  filter: drop-shadow(0 0 8px rgba(232, 180, 160, 0.4));
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.12); }
+  50% { transform: scale(0.98); }
+  70% { transform: scale(1.07); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 0.42s ease;
+}
+
+@keyframes popHeart {
+  0% { transform: scale(0.2); opacity: 0; }
+  60% { transform: scale(1.22); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tap / Cursor Sparkle Trail */
+.sparkle-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 4000;
+  font-size: 13px;
+  user-select: none;
+  animation: sparkleFade 0.85s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -95%) scale(1.35);
+  }
+}

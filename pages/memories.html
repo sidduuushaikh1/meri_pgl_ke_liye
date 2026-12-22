@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polaroid Memories 📸</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("../index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/animations.css" />
+  <link rel="stylesheet" href="../assets/css/gallery.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body>
+  <div id="hearts-container"></div>
+
+  <nav class="navbar">
+    <a href="../index.html" class="nav-brand">Our Story ❤️</a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html">Welcome</a></li>
+      <li><a href="../index.html#journey">Our Journey</a></li>
+      <li><a href="memories.html" class="active">Memories</a></li>
+      <li><a href="forever.html">Forever</a></li>
+      <li><button class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </nav>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">Polaroid Wall</span>
+      <h2>Moments Frozen in Time</h2>
+      <p>Kisi bhi Polaroid par tap karke full screen mein dekho ✨</p>
+    </div>
+
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All Memories</button>
+      <button class="filter-btn" data-filter="special">Special Days</button>
+      <button class="filter-btn" data-filter="dates">Our Dates</button>
+      <button class="filter-btn" data-filter="cute">Cute Moments</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-info">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDate" style="color: var(--rose-gold);"></p>
+      </div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+  </div>
+
+  <footer class="footer">
+    Every picture tells a story of <span>us ❤️</span> • <a href="forever.html">Open Sealed Letter →</a>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/animations.js"></script>
+  <script src="../assets/js/gallery.js"></script>
+</body>
+</html>
