@@ -1,5 +1,0 @@
-Apni real photos (JPG/PNG) is folder mein daalein!
-Example: photo1.jpg, photo2.jpg, photo3.jpg ...
-Phir assets/js/gallery.js mein image paths aur captions update kar dein.
-
-Hero background ke liye apni best couple photo ko 'assets/images/backgrounds/hero-bg.jpg' naam se save karein aur style.css mein .hero-bg ka URL hero-bg.jpg kar dein!
