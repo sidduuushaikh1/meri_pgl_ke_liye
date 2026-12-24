@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Love Jar • Areeba &amp; Saeed 🫙</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .jar-stage {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .jar-visual-wrap {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      padding: 18px;
+    }
+    .jar-body {
+      width: 190px;
+      height: 230px;
+      border-radius: 36px 36px 46px 46px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 225, 215, 0.25), rgba(214, 90, 122, 0.14) 55%, rgba(27, 10, 20, 0.55));
+      border: 2px solid rgba(232, 180, 160, 0.5);
+      box-shadow: 0 0 40px rgba(214, 90, 122, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .jar-lid {
+      width: 116px;
+      height: 26px;
+      margin: 0 auto -6px;
+      border-radius: 10px 10px 4px 4px;
+      background: linear-gradient(135deg, #f2c98a, #c78b6b);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      position: relative;
+      z-index: 2;
+    }
+    .jar-label {
+      background: rgba(27, 10, 20, 0.72);
+      border: 1px solid rgba(232, 180, 160, 0.4);
+      padding: 10px 16px;
+      border-radius: 14px;
+      color: var(--rose-gold-bright, #f6d3c4);
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      z-index: 2;
+    }
+    .jar-chits {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      opacity: 0.85;
+    }
+    .jar-chits span {
+      width: 26px;
+      height: 12px;
+      border-radius: 4px;
+      background: rgba(246, 211, 196, 0.45);
+      transform: rotate(var(--r, 10deg));
+    }
+    .jar-visual-wrap:hover .jar-body {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 0 55px rgba(232, 180, 160, 0.48);
+    }
+    .jar-visual-wrap.shaking .jar-body {
+      animation: jarShake 0.45s ease;
+    }
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-9deg); }
+      40% { transform: rotate(9deg); }
+      60% { transform: rotate(-6deg); }
+      80% { transform: rotate(6deg); }
+    }
+    .jar-note-card {
+      width: 100%;
+      padding: 30px 26px;
+      min-height: 165px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: transform 0.3s ease;
+    }
+    .jar-note-badge {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold-accent, #f2c98a);
+    }
+    .jar-note-text {
+      font-size: 1.18rem;
+      line-height: 1.6;
+      color: #fff;
+      font-weight: 500;
+    }
+    .jar-note-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted, #d9bcc6);
+    }
+    .jar-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="meri cutie pie">Our Journey</a></li>
+      <li><a href="proposal.html" class="nav-highlight">Proposal</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="open-when.html">Open When</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      
+      <li><a href="love-jar.html" class="active">Love Jar</a></li>
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <section class="section-header">
+      <span class="section-tag">40 Little Notes For Areeba</span>
+      <h1>Magic Love Jar 🫙</h1>
+      <p>Jar par tap karo aur har baar ek naya pyaara note bahar nikalo ✨</p>
+    </section>
+
+    <section class="jar-stage">
+      <div class="jar-visual-wrap" id="jarTrigger" role="button" tabindex="0" aria-label="Pick a Love Note">
+        <div class="jar-lid"></div>
+        <div class="jar-body">
+          <div class="jar-label">Tap For<br />A Note 💖</div>
+          <div class="jar-chits">
+            <span style="--r:-14deg"></span>
+            <span style="--r:12deg"></span>
+            <span style="--r:-8deg"></span>
+            <span style="--r:18deg"></span>
+            <span style="--r:-18deg"></span>
+            <span style="--r:8deg"></span>
+            <span style="--r:-6deg"></span>
+            <span style="--r:14deg"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card jar-note-card" id="jarNoteCard">
+        <span class="jar-note-badge" id="jarNoteBadge">Ready To Open</span>
+        <p class="jar-note-text" id="jarNoteText">
+          Jar par tap karo Junnuuu, andar tumhare liye 40 pyaare notes rakhe hain 💌
+        </p>
+        <span class="jar-note-meta" id="jarNoteMeta">Notes read: 0 / 40</span>
+      </div>
+
+      <div class="jar-actions">
+        <button type="button" class="btn btn-primary" id="pickNoteBtn">Pick Random Note ✨</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Next Surprise: <a href="voice-notes.html"><span>Voice Notes 🎙️ →</span></a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/love-jar.js"></script>
+</body>
+</html>

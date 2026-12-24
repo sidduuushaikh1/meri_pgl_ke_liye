@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14 May 2023 • Proposal Special 💍</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>if (sessionStorage.getItem("love_unlocked") !== "true") window.location.replace("index.html");</script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/proposal.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div id="hearts-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Saeed & Areeba</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="meri cutie pie">Our Journey</a></li>
+      <li><a href="proposal.html" class="active nav-highlight">14 May 💍</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="open-when.html">Open When</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      <li><a href="forever.html">Forever</a></li>
+      <li><button class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <div class="clock-wrap">
+      <div class="live-clock-bar" id="liveClock">Loading live time...</div>
+    </div>
+
+    <div class="section-header">
+      <span class="section-tag">The Main Chapter</span>
+      <h1>14 May 2023 • 11:34 AM</h1>
+      <p>Meri zindagi ka sabse khoobsurat faisla — jab maine tumse apne dil ki baat kahi.</p>
+    </div>
+
+    <div class="glass-card proposal-spotlight">
+      <div class="moment-badge">💍 GOLDEN 11:34 AM MOMENT</div>
+      <div class="daily-glow-banner" id="dailyGlowBanner">
+        ✨ It's 11:34 AM right now — exact wahi minute jab maine tumhe propose kiya tha, Areeba!
+      </div>
+      <div class="proposal-counter-grid">
+        <div class="p-box"><span class="p-num" id="pDays">0</span><span class="p-label">Days</span></div>
+        <div class="p-box"><span class="p-num" id="pHours">00</span><span class="p-label">Hours</span></div>
+        <div class="p-box"><span class="p-num" id="pMinutes">00</span><span class="p-label">Minutes</span></div>
+        <div class="p-box"><span class="p-num" id="pSeconds">00</span><span class="p-label">Seconds</span></div>
+      </div>
+      <p class="exact-age-line" id="exactAgeLine"></p>
+    </div>
+
+    <div class="glass-card story-card">
+      <div class="story-step-tag" id="storyStepTag">Chapter 1 of 4</div>
+      <p class="story-text" id="storyText">
+        Scene 1 • 05 May 2023, 5:50 PM — Humari dosti shuru hui. Tab nahi pata tha ki tum itni khaas ban jaogi.
+      </p>
+      <button class="btn btn-outline" id="nextSceneBtn">Next Chapter →</button>
+    </div>
+
+    <div class="glass-card yes-game-card">
+      <span class="section-tag">One Important Question</span>
+      <h2>Will You Still Say Yes, Areeba?</h2>
+      <p style="color: var(--text-muted);">Soch samajh kar button choose karna 😉</p>
+      <div class="game-arena" id="gameArena">
+        <button class="btn btn-primary" id="yesBtn">YES, Always 💍</button>
+        <button class="btn btn-outline btn-no" id="noBtn">No</button>
+      </div>
+      <p class="yes-response" id="yesResponse"></p>
+    </div>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars"><span></span><span></span><span></span><span></span></div>
+    <div class="pill-info"><span class="pill-title" id="pillTitle">Song 1</span><span class="pill-artist" id="pillArtist">Our Playlist</span></div>
+    <div class="pill-controls">
+      <button class="pill-btn" id="pillPlayPause" title="Play / Pause">▶</button>
+      <button class="pill-btn" id="pillNext" title="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Next: <a href="special-days.html"><span>Special Days Countdowns 🎂 →</span></a>
+  </footer>
+
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/proposal.js"></script>
+</body>
+</html>

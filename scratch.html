@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scratch Cards • Areeba &amp; Saeed ✨</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .scratch-top-bar {
+      max-width: 1060px;
+      margin: 0 auto 24px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .scratch-count {
+      font-size: 0.94rem;
+      color: var(--rose-gold-bright, #f6d3c4);
+    }
+    .scratch-count strong {
+      color: #fff;
+    }
+    .scratch-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .scratch-action-btn {
+      background: rgba(232, 180, 160, 0.14);
+      border: 1px solid var(--glass-border, rgba(232, 180, 160, 0.28));
+      color: var(--rose-gold-bright, #f6d3c4);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .scratch-action-btn:hover {
+      background: rgba(214, 90, 122, 0.28);
+      color: #fff;
+    }
+    .scratch-grid {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .scratch-card-wrap {
+      padding: 16px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .scratch-card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--rose-gold-bright, #f6d3c4);
+      letter-spacing: 0.5px;
+    }
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at top right, rgba(214, 90, 122, 0.28), rgba(20, 7, 15, 0.94));
+      border: 1px solid rgba(232, 180, 160, 0.35);
+      user-select: none;
+    }
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .scratch-secret-icon {
+      font-size: 2rem;
+    }
+    .scratch-secret h3 {
+      font-size: 1.06rem;
+      color: var(--gold-accent, #f2c98a);
+      margin: 0;
+    }
+    .scratch-secret p {
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: #fff;
+      margin: 0;
+    }
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.45s ease;
+    }
+    .scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scratch-status {
+      font-size: 0.78rem;
+      text-align: center;
+      color: var(--text-muted, #d9bcc6);
+    }
+    .scratch-card-wrap.done .scratch-status {
+      color: #86efac;
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="meri cutie pie">Our Journey</a></li>
+      <li><a href="proposal.html" class="nav-highlight">Proposal</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="open-when.html">Open When</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <section class="section-header">
+      <span class="section-tag">Hidden Surprises For Meri Jaan</span>
+      <h1>Love Scratch Cards ✨</h1>
+      <p>Ungli ya mouse se rose-gold foil scratch karo mera baccha — har card ke andar ek secret surprise chhupa hai 💖</p>
+    </section>
+
+    <div class="glass-card scratch-top-bar">
+      <span class="scratch-count">Scratched: <strong id="scratchedCount">0 / 6</strong></span>
+      <div class="scratch-actions">
+        <button type="button" class="scratch-action-btn" id="revealAllScratchBtn">Reveal All ✨</button>
+        <button type="button" class="scratch-action-btn" id="resetScratchBtn">Reset Cards ↺</button>
+      </div>
+    </div>
+
+    <section class="scratch-grid" id="scratchGrid"></section>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Next Surprise: 
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/scratch.js"></script>
+</body>
+</html>

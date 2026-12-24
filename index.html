@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Areeba &amp; Saeed ❤️</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b0a14" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    /* Login Gate */
+    .login-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 25%, #2d0e20 0%, #0d040a 72%);
+    }
+    .login-gate.hidden {
+      display: none !important;
+    }
+    .login-card {
+      max-width: 420px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 24px;
+      text-align: center;
+    }
+    .login-heart {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .login-card h1 {
+      font-size: 1.7rem;
+      color: var(--rose-gold-bright, #f6d3c4);
+      margin: 0 0 8px;
+    }
+    .login-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted, #d9bcc6);
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+    .pass-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .pass-wrap input {
+      width: 100%;
+      padding: 13px 46px 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border, rgba(232, 180, 160, 0.3));
+      background: rgba(10, 5, 9, 0.6);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .pass-wrap input:focus {
+      border-color: var(--rose-gold, #e8b4a0);
+    }
+    .toggle-pass {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #f6d3c4;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    .login-error {
+      color: #fda4af;
+      font-size: 0.85rem;
+      margin: 0 0 12px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <!-- Private Login Gate -->
+  <div class="login-gate" id="loginGate">
+    <div class="glass-card login-card">
+      <span class="login-heart">💖</span>
+      <h1>For Meri Jaan, Areeba</h1>
+      <p>Sirf hamari private duniya — andar aane ke liye apna secret password daalo mera baccha ✨</p>
+      <form id="loginForm">
+        <div class="pass-wrap">
+          <input type="password" id="passwordInput" placeholder="Enter secret password..." autocomplete="off" required />
+          <button type="button" class="toggle-pass" id="togglePassword" aria-label="Show Password">👁️</button>
+        </div>
+        <p class="login-error hidden" id="loginError"></p>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Our World 🔓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Clean Navbar -->
+  <header class="navbar hidden">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      <li><a href="mountain.html">Mountain</a></li>
+      <li><a href="diary.html">Diary &amp; Reel</a></li>
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <!-- Minimal Aesthetic Neon Clock & Timer Home -->
+  <main class="page-main neon-home-main hidden" id="homeContent" data-neon-theme="rose">
+    <style>
+      /* ===== THEME VARIABLES (DEFAULT: ROSE PINK) ===== */
+      .neon-home-main {
+        --n-orb-1: #ff2e88;
+        --n-orb-2: #a855f7;
+        --n-orb-3: #f2c98a;
+        --n-primary: #ff2e88;
+        --n-secondary: #a855f7;
+        --n-accent: #f2c98a;
+        --n-soft: #f6d3c4;
+        --n-badge-text: #ffd6e7;
+        --n-border: rgba(255, 118, 174, 0.44);
+        --n-unit-bg: rgba(255, 46, 136, 0.08);
+        --n-unit-border: rgba(255, 130, 182, 0.32);
+        --n-glow-strong: rgba(255, 77, 148, 0.85);
+        --n-glow-mid: rgba(255, 46, 136, 0.62);
+        --n-glow-soft: rgba(168, 85, 247, 0.45);
+        --n-card-shadow: rgba(255, 46, 136, 0.24);
+        --n-highlight-text: #ff7ab6;
+
+        min-height: calc(100vh - 90px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        padding: 100px 20px 110px;
+      }
+
+      /* ===== THEME: NEON BLUE ===== */
+      .neon-home-main[data-neon-theme="blue"] {
+        --n-orb-1: #00e5ff;
+        --n-orb-2: #3b82f6;
+        --n-orb-3: #818cf8;
+        --n-primary: #00d4ff;
+        --n-secondary: #3b82f6;
+        --n-accent: #7dd3fc;
+        --n-soft: #bae6fd;
+        --n-badge-text: #cffafe;
+        --n-border: rgba(56, 189, 248, 0.48);
+        --n-unit-bg: rgba(0, 212, 255, 0.08);
+        --n-unit-border: rgba(56, 189, 248, 0.34);
+        --n-glow-strong: rgba(0, 229, 255, 0.88);
+        --n-glow-mid: rgba(14, 165, 233, 0.65);
+        --n-glow-soft: rgba(59, 130, 246, 0.48);
+        --n-card-shadow: rgba(0, 212, 255, 0.24);
+        --n-highlight-text: #38bdf8;
+      }
+
+      /* ===== THEME: WARM GOLD ===== */
+      .neon-home-main[data-neon-theme="gold"] {
+        --n-orb-1: #f5b942;
+        --n-orb-2: #d97706;
+        --n-orb-3: #fde68a;
+        --n-primary: #f5b942;
+        --n-secondary: #d97706;
+        --n-accent: #fde68a;
+        --n-soft: #fef3c7;
+        --n-badge-text: #fef3c7;
+        --n-border: rgba(245, 185, 66, 0.48);
+        --n-unit-bg: rgba(245, 185, 66, 0.09);
+        --n-unit-border: rgba(251, 191, 36, 0.34);
+        --n-glow-strong: rgba(251, 191, 36, 0.88);
+        --n-glow-mid: rgba(245, 158, 11, 0.65);
+        --n-glow-soft: rgba(217, 119, 6, 0.48);
+        --n-card-shadow: rgba(245, 185, 66, 0.24);
+        --n-highlight-text: #fbbf24;
+      }
+
+      .neon-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(85px);
+        pointer-events: none;
+        opacity: 0.4;
+        transition: background 0.55s ease;
+        animation: orbFloat 9s ease-in-out infinite alternate;
+      }
+      .neon-orb-1 {
+        width: 320px;
+        height: 320px;
+        background: var(--n-orb-1);
+        top: 10%;
+        left: 14%;
+      }
+      .neon-orb-2 {
+        width: 300px;
+        height: 300px;
+        background: var(--n-orb-2);
+        bottom: 12%;
+        right: 12%;
+        animation-delay: -3.5s;
+      }
+      .neon-orb-3 {
+        width: 220px;
+        height: 220px;
+        background: var(--n-orb-3);
+        top: 52%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.18;
+      }
+      @keyframes orbFloat {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(26px, -22px) scale(1.1); }
+      }
+
+      .neon-stage {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+        width: 100%;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .neon-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 18px;
+        border-radius: 999px;
+        background: var(--n-unit-bg);
+        border: 1px solid var(--n-border);
+        color: var(--n-badge-text);
+        font-size: 0.78rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        box-shadow: 0 0 22px var(--n-card-shadow);
+        transition: all 0.4s ease;
+      }
+
+      .neon-clock-card {
+        width: 100%;
+        padding: 36px 28px 32px;
+        border-radius: 30px;
+        background: rgba(14, 6, 13, 0.7);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1.5px solid var(--n-border);
+        box-shadow:
+          0 0 36px var(--n-card-shadow),
+          0 0 80px var(--n-glow-soft),
+          inset 0 0 26px var(--n-unit-bg);
+        position: relative;
+        transition: border-color 0.45s ease, box-shadow 0.45s ease;
+      }
+
+      .neon-time-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .neon-time-digits {
+        font-size: clamp(3rem, 10vw, 5.4rem);
+        font-weight: 700;
+        letter-spacing: 3px;
+        line-height: 1.05;
+        color: #fffafd;
+        font-variant-numeric: tabular-nums;
+        text-shadow:
+          0 0 10px rgba(255, 255, 255, 0.85),
+          0 0 24px var(--n-glow-strong),
+          0 0 48px var(--n-glow-mid),
+          0 0 80px var(--n-glow-soft);
+        transition: text-shadow 0.45s ease;
+      }
+
+      .neon-ampm {
+        font-size: clamp(1rem, 2.8vw, 1.45rem);
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--n-soft);
+        text-shadow:
+          0 0 10px var(--n-glow-strong),
+          0 0 24px var(--n-glow-mid);
+        transition: color 0.4s ease, text-shadow 0.4s ease;
+      }
+
+      .neon-date-line {
+        margin-top: 12px;
+        font-size: 0.96rem;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--n-soft);
+        opacity: 0.92;
+        transition: color 0.4s ease;
+      }
+
+      .neon-divider {
+        width: 140px;
+        height: 2px;
+        margin: 26px auto 22px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, var(--n-primary), var(--n-accent), var(--n-secondary), transparent);
+        box-shadow: 0 0 14px var(--n-glow-strong);
+        transition: all 0.45s ease;
+      }
+
+      .neon-timer-tabs {
+        display: inline-flex;
+        gap: 8px;
+        padding: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--n-unit-border);
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .neon-tab-btn {
+        border: none;
+        background: transparent;
+        color: #d9bcc6;
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s ease;
+      }
+      .neon-tab-btn.active {
+        background: linear-gradient(135deg, var(--n-primary), var(--n-secondary));
+        color: #fff;
+        box-shadow: 0 0 18px var(--n-glow-mid);
+      }
+
+      .neon-timer-caption {
+        font-size: 0.84rem;
+        color: #e9cdd7;
+        margin: 0 0 16px;
+        letter-spacing: 0.5px;
+      }
+
+      .neon-timer-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .neon-unit {
+        padding: 14px 8px;
+        border-radius: 18px;
+        background: var(--n-unit-bg);
+        border: 1px solid var(--n-unit-border);
+        box-shadow: inset 0 0 16px var(--n-unit-bg);
+        transition: all 0.4s ease;
+      }
+      .neon-unit strong {
+        display: block;
+        font-size: clamp(1.35rem, 3.6vw, 1.95rem);
+        color: #fff;
+        font-variant-numeric: tabular-nums;
+        text-shadow:
+          0 0 8px rgba(255, 255, 255, 0.65),
+          0 0 18px var(--n-glow-strong);
+        transition: text-shadow 0.4s ease;
+      }
+      .neon-unit span {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 1.3px;
+        color: var(--n-accent);
+        transition: color 0.4s ease;
+      }
+
+      .neon-theme-switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(16, 6, 14, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid var(--n-unit-border);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+      .neon-color-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #d9bcc6;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.25s ease;
+      }
+      .neon-color-btn:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .neon-color-btn.active {
+        color: #fff;
+        background: var(--n-unit-bg);
+        border-color: var(--n-border);
+        box-shadow: 0 0 14px var(--n-card-shadow);
+      }
+      .neon-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .neon-dot.rose {
+        background: #ff2e88;
+        box-shadow: 0 0 10px #ff2e88;
+      }
+      .neon-dot.blue {
+        background: #00e5ff;
+        box-shadow: 0 0 10px #00e5ff;
+      }
+      .neon-dot.gold {
+        background: #f5b942;
+        box-shadow: 0 0 10px #f5b942;
+      }
+
+      .neon-love-line {
+        font-size: 0.94rem;
+        color: #f3dce4;
+        margin: 0;
+        opacity: 0.9;
+      }
+      .neon-love-line span {
+        color: var(--n-highlight-text);
+        text-shadow: 0 0 12px var(--n-glow-mid);
+        font-weight: 600;
+        transition: color 0.4s ease, text-shadow 0.4s ease;
+      }
+
+      @media (max-width: 600px) {
+        .neon-home-main {
+          padding: 86px 14px 100px;
+        }
+        .neon-clock-card {
+          padding: 26px 16px 24px;
+          border-radius: 24px;
+        }
+        .neon-timer-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .neon-color-btn {
+          padding: 6px 10px;
+          font-size: 0.74rem;
+        }
+      }
+    </style>
+
+    <div class="neon-orb neon-orb-1" aria-hidden="true"></div>
+    <div class="neon-orb neon-orb-2" aria-hidden="true"></div>
+    <div class="neon-orb neon-orb-3" aria-hidden="true"></div>
+
+    <section class="neon-stage">
+      <span class="neon-badge">✦ Areeba &amp; Saeed • Forever ✦</span>
+
+      <div class="neon-clock-card">
+        <div class="neon-time-row">
+          <span class="neon-time-digits" id="neonTimeDigits">00:00:00</span>
+          <span class="neon-ampm" id="neonAmPm">AM</span>
+        </div>
+        <div class="neon-date-line" id="neonDateLine">Loading date...</div>
+
+        <div class="neon-divider"></div>
+
+        <div class="neon-timer-tabs" id="neonTimerTabs">
+          <button type="button" class="neon-tab-btn active" data-since="proposal">💍 14 May Proposal</button>
+          <button type="button" class="neon-tab-btn" data-since="friendship">🤝 05 May Friendship</button>
+        </div>
+
+        <p class="neon-timer-caption" id="neonTimerCaption">
+          Together since 14 May 2023 • 11:34 AM
+        </p>
+
+        <div class="neon-timer-grid">
+          <div class="neon-unit">
+            <strong id="ntYears">0</strong>
+            <span>Years</span>
+          </div>
+          <div class="neon-unit">
+            <strong id="ntDays">0</strong>
+            <span>Days</span>
+          </div>
+          <div class="neon-unit">
+            <strong id="ntHours">00</strong>
+            <span>Hours</span>
+          </div>
+          <div class="neon-unit">
+            <strong id="ntMins">00</strong>
+            <span>Mins</span>
+          </div>
+          <div class="neon-unit">
+            <strong id="ntSecs">00</strong>
+            <span>Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Neon Glow Color Switcher -->
+      <div class="neon-theme-switcher" id="neonThemeSwitcher" role="group" aria-label="Neon Glow Color">
+        <button type="button" class="neon-color-btn active" data-theme="rose">
+          <span class="neon-dot rose"></span> Rose Pink
+        </button>
+        <button type="button" class="neon-color-btn" data-theme="blue">
+          <span class="neon-dot blue"></span> Neon Blue
+        </button>
+        <button type="button" class="neon-color-btn" data-theme="gold">
+          <span class="neon-dot gold"></span> Warm Gold
+        </button>
+      </div>
+
+      <p class="neon-love-line">
+        Every second feels magical with <span>meri jaan</span> — explore everything from the menu above ✨
+      </p>
+    </section>
+
+    <script>
+      (function () {
+        const THEME_KEY = "areeba_neon_clock_theme";
+        const DATES = {
+          proposal: {
+            start: new Date(2023, 4, 14, 11, 34, 0),
+            caption: "Together since 14 May 2023 • 11:34 AM"
+          },
+          friendship: {
+            start: new Date(2023, 4, 5, 17, 50, 0),
+            caption: "Best friends since 05 May 2023 • 5:50 PM"
+          }
+        };
+
+        window.__neonTimerMode = window.__neonTimerMode || "proposal";
+
+        function applyNeonTheme(themeName) {
+          const valid = themeName === "blue" || themeName === "gold" ? themeName : "rose";
+          const homeMain = document.getElementById("homeContent");
+          if (homeMain) homeMain.setAttribute("data-neon-theme", valid);
+
+          document.querySelectorAll("#neonThemeSwitcher .neon-color-btn").forEach((btn) => {
+            btn.classList.toggle("active", btn.getAttribute("data-theme") === valid);
+          });
+
+          try {
+            localStorage.setItem(THEME_KEY, valid);
+          } catch (e) {}
+        }
+
+        function bindControls() {
+          const tabs = document.querySelectorAll("#neonTimerTabs .neon-tab-btn");
+          tabs.forEach((btn) => {
+            if (btn.dataset.bound) return;
+            btn.dataset.bound = "1";
+            btn.addEventListener("click", () => {
+              window.__neonTimerMode = btn.getAttribute("data-since") || "proposal";
+              tabs.forEach((b) =>
+                b.classList.toggle("active", b.getAttribute("data-since") === window.__neonTimerMode)
+              );
+              updateNeonClockAndTimer();
+            });
+          });
+
+          const colorBtns = document.querySelectorAll("#neonThemeSwitcher .neon-color-btn");
+          if (colorBtns.length && !colorBtns[0].dataset.bound) {
+            let savedTheme = "rose";
+            try {
+              savedTheme = localStorage.getItem(THEME_KEY) || "rose";
+            } catch (e) {}
+            applyNeonTheme(savedTheme);
+
+            colorBtns.forEach((btn) => {
+              btn.dataset.bound = "1";
+              btn.addEventListener("click", () => {
+                applyNeonTheme(btn.getAttribute("data-theme"));
+              });
+            });
+          }
+        }
+
+        function updateNeonClockAndTimer() {
+          try {
+            const digitsEl = document.getElementById("neonTimeDigits");
+            if (!digitsEl) return;
+
+            bindControls();
+
+            const now = new Date();
+            let h = now.getHours();
+            const ampm = h >= 12 ? "PM" : "AM";
+            h = h % 12 || 12;
+            const pad = (n) => String(n).padStart(2, "0");
+
+            digitsEl.textContent = `${pad(h)}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+            const ampmEl = document.getElementById("neonAmPm");
+            if (ampmEl) ampmEl.textContent = ampm;
+
+            const dateEl = document.getElementById("neonDateLine");
+            if (dateEl) {
+              const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+              const months = [
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+              ];
+              dateEl.textContent = `${days[now.getDay()]}, ${pad(now.getDate())} ${months[now.getMonth()]} ${now.getFullYear()}`;
+            }
+
+            const cfg = DATES[window.__neonTimerMode] || DATES.proposal;
+            const capEl = document.getElementById("neonTimerCaption");
+            if (capEl) capEl.textContent = cfg.caption;
+
+            const diffSec = Math.max(0, Math.floor((now.getTime() - cfg.start.getTime()) / 1000));
+            const totalDays = Math.floor(diffSec / 86400);
+            const years = Math.floor(totalDays / 365);
+            const remDays = totalDays % 365;
+            const hours = Math.floor((diffSec % 86400) / 3600);
+            const mins = Math.floor((diffSec % 3600) / 60);
+            const secs = diffSec % 60;
+
+            const setTxt = (id, val) => {
+              const el = document.getElementById(id);
+              if (el) el.textContent = val;
+            };
+
+            setTxt("ntYears", String(years));
+            setTxt("ntDays", String(remDays));
+            setTxt("ntHours", pad(hours));
+            setTxt("ntMins", pad(mins));
+            setTxt("ntSecs", pad(secs));
+          } catch (err) {
+            console.error("Neon clock error:", err);
+          }
+        }
+
+        updateNeonClockAndTimer();
+        document.addEventListener("DOMContentLoaded", updateNeonClockAndTimer);
+        window.addEventListener("pageshow", updateNeonClockAndTimer);
+
+        const homeEl = document.getElementById("homeContent");
+        if (homeEl && typeof MutationObserver !== "undefined") {
+          const obs = new MutationObserver(updateNeonClockAndTimer);
+          obs.observe(homeEl, { attributes: true, attributeFilter: ["class"] });
+        }
+
+        if (!window.__neonHomeTimerStarted) {
+          window.__neonHomeTimerStarted = true;
+          setInterval(updateNeonClockAndTimer, 1000);
+        }
+      })();
+    </script>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer hidden">
+    Made with ❤️ by Saeed
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+</body>
+<!-- Cinematic 3D Door Intro -->
+  <div id="doorIntro" aria-hidden="false">
+    <style>
+      #doorIntro {
+        position: fixed;
+        inset: 0;
+        z-index: 9000;
+        perspective: 1400px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 35%, #2a0d22 0%, #09030a 78%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.65s ease, visibility 0.65s ease;
+      }
+      #doorIntro.done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .door-scene {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        transform-style: preserve-3d;
+      }
+      .door-leaf {
+        position: relative;
+        width: 50%;
+        height: 100%;
+        background:
+          linear-gradient(160deg, rgba(255, 46, 136, 0.14), rgba(10, 4, 14, 0.94) 55%),
+          repeating-linear-gradient(90deg, rgba(245, 185, 66, 0.08) 0 2px, transparent 2px 36px);
+        border-top: 2px solid rgba(245, 185, 66, 0.45);
+        border-bottom: 2px solid rgba(245, 185, 66, 0.45);
+        box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
+        transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .door-leaf.left {
+        transform-origin: left center;
+        border-right: 2px solid rgba(245, 185, 66, 0.75);
+      }
+      .door-leaf.right {
+        transform-origin: right center;
+        border-left: 2px solid rgba(245, 185, 66, 0.75);
+      }
+      #doorIntro.opening .door-leaf.left {
+        transform: rotateY(-108deg);
+      }
+      #doorIntro.opening .door-leaf.right {
+        transform: rotateY(108deg);
+      }
+      .door-center-ui {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        text-align: center;
+        padding: 20px;
+        transition: opacity 0.45s ease, transform 0.45s ease;
+      }
+      #doorIntro.opening .door-center-ui {
+        opacity: 0;
+        transform: scale(0.94);
+        pointer-events: none;
+      }
+      .door-kicker {
+        font-size: 0.78rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #f5b942;
+      }
+      .door-title {
+        margin: 0;
+        font-size: clamp(2rem, 6vw, 3.6rem);
+        color: #fff;
+        text-shadow: 0 0 28px rgba(255, 46, 136, 0.75);
+      }
+      .door-enter-btn {
+        margin-top: 8px;
+        padding: 14px 30px;
+        border-radius: 999px;
+        border: 1.5px solid #f5b942;
+        background: linear-gradient(135deg, #ff2e88, #9d174d);
+        color: #fff;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        cursor: pointer;
+        box-shadow: 0 0 30px rgba(255, 46, 136, 0.55);
+      }
+      .door-skip-btn {
+        background: transparent;
+        border: none;
+        color: #d9bcc6;
+        font-family: inherit;
+        font-size: 0.82rem;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+    </style>
+
+    <div class="door-scene">
+      <div class="door-leaf left"></div>
+      <div class="door-leaf right"></div>
+    </div>
+
+    <div class="door-center-ui">
+      <span class="door-kicker">14 May 2023 • Forever</span>
+      <h2 class="door-title">Areeba &amp; Saeed</h2>
+      <button type="button" class="door-enter-btn" id="openDoorIntroBtn">Open The Door &amp; Play 🎶</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const intro = document.getElementById("doorIntro");
+      const openBtn = document.getElementById("openDoorIntroBtn");
+      const skipBtn = document.getElementById("skipDoorIntroBtn");
+      if (!intro) return;
+
+      function startBgMusic() {
+        const audio = document.getElementById("bgAudio");
+        if (audio && audio.src) {
+          audio.volume = 0.65;
+          audio.play().catch(() => {});
+        }
+        const playBtn = document.getElementById("pillPlayPause");
+        const pill = document.getElementById("musicPill");
+        if (pill) pill.classList.remove("hidden");
+        if (audio && audio.paused && playBtn) {
+          // music-player.js apna track load karega jab user click kare
+          setTimeout(() => audio.play().catch(() => {}), 250);
+        }
+      }
+
+      function revealWebsite(withMusic) {
+        if (intro.dataset.triggered === "1") return;
+        intro.dataset.triggered = "1";
+        if (withMusic) startBgMusic();
+        intro.classList.add("opening");
+        setTimeout(() => intro.classList.add("done"), 1150);
+        setTimeout(() => intro.remove(), 1850);
+      }
+
+      if (openBtn) openBtn.addEventListener("click", () => revealWebsite(true));
+      if (skipBtn) skipBtn.addEventListener("click", () => revealWebsite(false));
+    })();
+  </script>
+</html>

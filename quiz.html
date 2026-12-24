@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz &amp; Forever • Areeba &amp; Saeed 💖</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .merged-quiz-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .section-glass {
+      padding: 28px 24px;
+      border-radius: 26px;
+      background: rgba(16, 8, 22, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 118, 174, 0.34);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ffd6e7;
+      background: rgba(255, 46, 136, 0.14);
+      border: 1px solid rgba(255, 118, 174, 0.38);
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.5vw, 2rem);
+      color: var(--rose-gold-bright, #f6d3c4);
+    }
+
+    .section-sub {
+      margin: 0 0 20px;
+      color: var(--text-muted, #d9bcc6);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    /* Quiz Styling */
+    .quiz-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #f6d3c4;
+      margin-bottom: 10px;
+    }
+    .quiz-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .quiz-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff2e88, #c084fc, #f5b942);
+      transition: width 0.35s ease;
+    }
+    .quiz-question {
+      margin: 0 0 16px;
+      font-size: 1.18rem;
+      color: #fff;
+      line-height: 1.45;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .quiz-option-btn {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 130, 182, 0.32);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.22s ease;
+    }
+    .quiz-option-btn:hover {
+      border-color: #ff2e88;
+      background: rgba(255, 46, 136, 0.16);
+      transform: translateY(-2px);
+    }
+    .quiz-option-btn.correct {
+      border-color: #4ade80;
+      background: rgba(74, 222, 128, 0.22);
+    }
+    .quiz-option-btn.wrong {
+      border-color: #fb7185;
+      background: rgba(251, 113, 133, 0.22);
+    }
+    .quiz-feedback {
+      min-height: 24px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: #ffd6e7;
+    }
+    .quiz-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Forever Promise Section */
+    .forever-counter-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+    .forever-stat {
+      padding: 14px 8px;
+      border-radius: 18px;
+      text-align: center;
+      background: rgba(255, 46, 136, 0.09);
+      border: 1px solid rgba(245, 185, 66, 0.32);
+    }
+    .forever-stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .forever-stat span {
+      font-size: 0.72rem;
+      color: #f2c98a;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+    .vows-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: grid;
+      gap: 10px;
+    }
+    .vows-list li {
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #ff2e88;
+      color: #f6e7ee;
+      font-size: 0.94rem;
+    }
+    .seal-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #86efac;
+      min-height: 22px;
+    }
+
+    @media (max-width: 600px) {
+      .forever-counter-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .section-glass {
+        padding: 22px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="diary.html" class="active">Quiz &amp; Forever</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+       <li><a href="mountain.html">Mountain</a></li>
+      <li><a href="diary.html">Diary &amp; Reel</a></li>
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <div class="merged-quiz-wrap">
+      <!-- PART 1: LOVE QUIZ -->
+      <section class="section-glass" id="loveQuizSection">
+        <span class="section-tag">💘 Love Quiz</span>
+        <h1 class="section-heading">Kitna Jaanti Ho Hamari Kahani?</h1>
+        <p class="section-sub">
+          Sawaalon ke jawab do, score dekho, aur neeche scroll karke hamara Forever promise seal karo.
+        </p>
+
+        <div class="quiz-progress-row">
+          <span id="quizCounter">Question 1 of 4</span>
+          <span id="quizScoreText">Score: 0</span>
+        </div>
+        <div class="quiz-bar-track">
+          <div class="quiz-bar-fill" id="quizBarFill"></div>
+        </div>
+
+        <h2 class="quiz-question" id="quizQuestion">Loading...</h2>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p class="quiz-feedback" id="quizFeedback"></p>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary hidden" id="quizNextBtn">Next Question →</button>
+          <button type="button" class="btn btn-secondary hidden" id="quizRestartBtn">Play Again 🔄</button>
+        </div>
+      </section>
+
+      <!-- PART 2: FOREVER PROMISES -->
+      <section class="section-glass" id="foreverSection">
+        <span class="section-tag">♾️ Forever Together</span>
+        <h2 class="section-heading">Meri Jaan, Hamara Forever Vaada</h2>
+        <p class="section-sub">
+          Din badlein ya shehar, har waqt tumhara haath thaame rakhne ka wada — 14 May 2023 se hamesha ke liye.
+        </p>
+
+        <div class="forever-counter-strip">
+          <div class="forever-stat">
+            <strong id="fvDays">0</strong>
+            <span>Days</span>
+          </div>
+          <div class="forever-stat">
+            <strong id="fvHours">00</strong>
+            <span>Hours</span>
+          </div>
+          <div class="forever-stat">
+            <strong id="fvMins">00</strong>
+            <span>Mins</span>
+          </div>
+          <div class="forever-stat">
+            <strong id="fvSecs">00</strong>
+            <span>Secs</span>
+          </div>
+        </div>
+
+        <ul class="vows-list">
+          <li>✨ Har mushkil mein sabse pehle tumhare saath khada rahunga.</li>
+          <li>💖 Tumhari har chhoti khushi, hasi, aur sapne ko apna maunga.</li>
+          <li>🌙 Doori ho ya waqt ka pressure, pyaar kabhi kam nahi hoga.</li>
+          <li>💍 Aaj, kal, aur har aane wale saal — sirf tumhara Saeed.</li>
+        </ul>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="sealForeverBtn">Seal Our Forever 💍</button>
+          <a href="#loveQuizSection" class="btn btn-secondary">Back to Quiz ↑</a>
+        </div>
+        <p class="seal-status" id="sealStatus"></p>
+      </section>
+    </div>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Made with ❤️ by Saeed
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          q: "Hamari proposal date kaunsi thi?",
+          options: ["05 May 2023", "14 May 2023", "01 June 2023", "14 Feb 2024"],
+          answer: 1,
+          note: "14 May 2023 • 11:34 AM — din ne sab badal diya 💖"
+        },
+        {
+          q: "Dosti ki shuruat kis din hui thi?",
+          options: ["05 May 2023", "10 May 2023", "20 April 2023", "25 May 2023"],
+          answer: 0,
+          note: "05 May 2023 — best friends se soulmates tak ✨"
+        },
+        {
+          q: "Saeed ka sabse favorite comfort kya hai?",
+          options: ["Tumhari voice aur smile", "Sirf movies", "Alarm clock", "Silence"],
+          answer: 0,
+          note: "Har thakaan tumhari ek baat se gayab ho jaati hai 🥰"
+        },
+        {
+          q: "Hamara final destination kya hai?",
+          options: ["Temporary pause", "Forever together", "Halfway", "Guessing"],
+          answer: 1,
+          note: "Always & forever — no expiry date 💍"
+        }
+      ];
+
+      let index = 0;
+      let score = 0;
+      let answered = false;
+
+      const counterEl = document.getElementById("quizCounter");
+      const scoreEl = document.getElementById("quizScoreText");
+      const barEl = document.getElementById("quizBarFill");
+      const qEl = document.getElementById("quizQuestion");
+      const optsEl = document.getElementById("quizOptions");
+      const fbEl = document.getElementById("quizFeedback");
+      const nextBtn = document.getElementById("quizNextBtn");
+      const restartBtn = document.getElementById("quizRestartBtn");
+
+      function renderQuestion() {
+        answered = false;
+        const item = QUESTIONS[index];
+        counterEl.textContent = `Question ${index + 1} of ${QUESTIONS.length}`;
+        scoreEl.textContent = `Score: ${score}`;
+        barEl.style.width = `${((index + 1) / QUESTIONS.length) * 100}%`;
+        qEl.textContent = item.q;
+        fbEl.textContent = "";
+        nextBtn.classList.add("hidden");
+        restartBtn.classList.add("hidden");
+        optsEl.innerHTML = "";
+
+        item.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => selectOption(i, btn));
+          optsEl.appendChild(btn);
+        });
+      }
+
+      function selectOption(choice, btn) {
+        if (answered) return;
+        answered = true;
+        const item = QUESTIONS[index];
+        const allBtns = optsEl.querySelectorAll(".quiz-option-btn");
+
+        if (choice === item.answer) {
+          score += 1;
+          btn.classList.add("correct");
+          fbEl.textContent = `✅ Sahi jawab! ${item.note}`;
+        } else {
+          btn.classList.add("wrong");
+          if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
+          fbEl.textContent = `💌 Close! ${item.note}`;
+        }
+
+        scoreEl.textContent = `Score: ${score}`;
+        if (index < QUESTIONS.length - 1) {
+          nextBtn.classList.remove("hidden");
+        } else {
+          fbEl.textContent += ` — Final Score: ${score}/${QUESTIONS.length} 🎉`;
+          restartBtn.classList.remove("hidden");
+          if (typeof window.launchConfetti === "function") window.launchConfetti();
+        }
+      }
+
+      nextBtn.addEventListener("click", () => {
+        index += 1;
+        renderQuestion();
+      });
+
+      restartBtn.addEventListener("click", () => {
+        index = 0;
+        score = 0;
+        renderQuestion();
+      });
+
+      renderQuestion();
+
+      const startTime = new Date(2023, 4, 14, 11, 34, 0).getTime();
+      const pad = (n) => String(n).padStart(2, "0");
+
+      function updateForeverTimer() {
+        const diffSec = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+        const days = Math.floor(diffSec / 86400);
+        const hours = Math.floor((diffSec % 86400) / 3600);
+        const mins = Math.floor((diffSec % 3600) / 60);
+        const secs = diffSec % 60;
+
+        const dEl = document.getElementById("fvDays");
+        const hEl = document.getElementById("fvHours");
+        const mEl = document.getElementById("fvMins");
+        const sEl = document.getElementById("fvSecs");
+        if (dEl) dEl.textContent = String(days);
+        if (hEl) hEl.textContent = pad(hours);
+        if (mEl) mEl.textContent = pad(mins);
+        if (sEl) sEl.textContent = pad(secs);
+      }
+
+      updateForeverTimer();
+      setInterval(updateForeverTimer, 1000);
+
+      const sealBtn = document.getElementById("sealForeverBtn");
+      const sealStatus = document.getElementById("sealStatus");
+      const SEAL_KEY = "areeba_saeed_forever_sealed_at";
+
+      try {
+        const saved = localStorage.getItem(SEAL_KEY);
+        if (saved && sealStatus) {
+          sealStatus.textContent = `💍 Sealed on ${saved} — Hamara promise locked hai.`;
+        }
+      } catch (e) {}
+
+      if (sealBtn) {
+        sealBtn.addEventListener("click", () => {
+          const stamp = new Date().toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          try {
+            localStorage.setItem(SEAL_KEY, stamp);
+          } catch (e) {}
+          if (sealStatus) {
+            sealStatus.textContent = `💍 Sealed on ${stamp} — Forever yours, Areeba ❤️`;
+          }
+          if (typeof window.launchConfetti === "function") window.launchConfetti();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

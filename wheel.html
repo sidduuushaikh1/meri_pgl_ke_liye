@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin The Wheel • Areeba &amp; Saeed 🎡</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .wheel-modes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .wheel-stage {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .wheel-container {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 28px solid var(--gold-accent, #f2c98a);
+      filter: drop-shadow(0 4px 10px rgba(242, 201, 138, 0.7));
+      z-index: 5;
+    }
+    #loveWheelCanvas {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      box-shadow: 0 0 42px rgba(214, 90, 122, 0.38), 0 0 0 6px rgba(232, 180, 160, 0.25);
+    }
+    .wheel-center-btn {
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 3px solid var(--rose-gold-bright, #f6d3c4);
+      background: linear-gradient(135deg, var(--rose-deep, #d65a7a), #8f2d52);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      z-index: 4;
+      transition: transform 0.2s ease;
+    }
+    .wheel-center-btn:hover:not(:disabled) {
+      transform: scale(1.08);
+    }
+    .wheel-center-btn:disabled {
+      opacity: 0.75;
+      cursor: default;
+    }
+    .wheel-result-card {
+      width: 100%;
+      padding: 26px 24px;
+      text-align: center;
+    }
+    .wheel-result-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold-accent, #f2c98a);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .wheel-result-text {
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 0 0 6px;
+    }
+    .wheel-result-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted, #d9bcc6);
+      margin: 0;
+    }
+    @media (max-width: 420px) {
+      .wheel-container,
+      #loveWheelCanvas {
+        width: 290px;
+        height: 290px;
+      }
+      .wheel-center-btn {
+        width: 64px;
+        height: 64px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="meri cutie pie">Our Journey</a></li>
+      <li><a href="proposal.html" class="nav-highlight">Proposal</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="open-when.html">Open When</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      
+      <li><a href="wheel.html" class="active">Love Wheel</a></li>
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <section class="section-header">
+      <span class="section-tag">Decision Maker</span>
+      <h1>Spin The Love Wheel 🎡</h1>
+      <p>Decide nahi kar pa rahe? Category chuno aur wheel ghuma do 😉</p>
+    </section>
+
+    <div class="wheel-modes">
+      <button type="button" class="filter-btn active" data-mode="dates">🌹 Date Ideas</button>
+      <button type="button" class="filter-btn" data-mode="dares">😜 Cute Dares</button>
+      <button type="button" class="filter-btn" data-mode="food">🍕 Kya Khayein</button>
+    </div>
+
+    <section class="wheel-stage">
+      <div class="wheel-container">
+        <div class="wheel-pointer"></div>
+        <canvas id="loveWheelCanvas" width="340" height="340"></canvas>
+        <button type="button" class="wheel-center-btn" id="spinBtn">SPIN</button>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="spinMainBtn">Spin The Wheel ✨</button>
+
+      <div class="glass-card wheel-result-card">
+        <span class="wheel-result-label" id="wheelResultLabel">Ready To Spin</span>
+        <h3 class="wheel-result-text" id="wheelResultText">SPIN dabao aur dekho kya aata hai! 🎯</h3>
+        <p class="wheel-result-sub" id="wheelResultSub">Jo bhi aayega, dono ko follow karna padega ❤️</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Next Surprise: <a href="capsule.html"><span>Time Capsule Letters ⏳ →</span></a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/wheel.js"></script>
+</body>
+</html>

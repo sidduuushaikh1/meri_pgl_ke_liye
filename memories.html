@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our 3D Encrypted Tower • Areeba &amp; Saeed 🏢🔐</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html" class="active">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      <li><a href="mountain.html">Mountain</a></li>
+      <li><a href="diary.html">Diary &amp; Reel</a></li>
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main tower-vault-page" id="towerVaultRoot">
+    <style>
+      .hidden {
+        display: none !important;
+      }
+
+      .tower-vault-page {
+        padding: 78px 0 0 !important;
+        min-height: 100vh;
+        background: #04030a;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* ===== 3D BUILDING VIEWPORT ===== */
+      .building-stage {
+        position: relative;
+        width: 100%;
+        height: calc(100vh - 78px);
+        min-height: 540px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 20%, #170a24 0%, #05030b 75%);
+        touch-action: none;
+      }
+
+      #buildingCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: grab;
+      }
+      #buildingCanvas:active {
+        cursor: grabbing;
+      }
+
+      /* ===== TOP HUD BAR ===== */
+      .tower-hud-top {
+        position: absolute;
+        top: 14px;
+        left: 16px;
+        right: 16px;
+        z-index: 20;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        pointer-events: none;
+      }
+      .tower-title-pill {
+        pointer-events: auto;
+        padding: 10px 18px;
+        border-radius: 18px;
+        background: rgba(8, 5, 16, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(0, 229, 255, 0.36);
+        box-shadow: 0 0 22px rgba(0, 229, 255, 0.16);
+      }
+      .tower-title-pill span {
+        display: block;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 1.8px;
+        color: #7dd3fc;
+        font-weight: 700;
+      }
+      .tower-title-pill strong {
+        font-size: 1rem;
+        color: #fff;
+      }
+
+      .tower-status-pill {
+        display: none;
+      }
+
+      /* ===== RIGHT SIDE UP / DOWN FLOOR ARROWS ===== */
+      .floor-hud-rail {
+        position: absolute;
+        right: 16px;
+        top: 52%;
+        transform: translateY(-50%);
+        z-index: 25;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+      .floor-rail-label,
+      .floor-btn {
+        display: none !important;
+      }
+      .floor-arrow-btn {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(232, 160, 255, 0.55);
+        background: rgba(68, 28, 92, 0.72);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #ffffff;
+        font-size: 1.25rem;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+      .floor-arrow-btn:hover {
+        transform: scale(1.06);
+        border-color: #00e5ff;
+        background: rgba(147, 51, 234, 0.72);
+      }
+      .floor-arrow-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* ===== BOTTOM FLAT ACTION DOCK (HIDDEN FOR CLEAN TOWER VIEW) ===== */
+      .flat-dock,
+      .flat-dock-hint,
+      .flat-doors-row,
+      .flat-door-chip {
+        display: none !important;
+      }
+
+      /* ===== FLAT PASSWORD MODAL (AES-256 ENTRY) ===== */
+      .flat-pass-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 4200;
+        background: rgba(4, 2, 10, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .flat-pass-card {
+        max-width: 430px;
+        width: 100%;
+        padding: 34px 26px 28px;
+        border-radius: 28px;
+        background: linear-gradient(180deg, #140920 0%, #07030c 100%);
+        border: 1.5px solid rgba(192, 132, 252, 0.5);
+        box-shadow:
+          0 0 36px rgba(147, 51, 234, 0.3),
+          0 0 70px rgba(0, 229, 255, 0.14);
+        text-align: center;
+        position: relative;
+      }
+      .flat-pass-close {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        cursor: pointer;
+      }
+      .flat-pass-badge {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(0, 229, 255, 0.1);
+        border: 1px solid rgba(0, 229, 255, 0.35);
+        color: #7dd3fc;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .flat-pass-card h2 {
+        margin: 0 0 6px;
+        font-size: 1.45rem;
+        color: #fff;
+      }
+      .flat-pass-card p {
+        margin: 0 0 20px;
+        font-size: 0.88rem;
+        color: #d4c0e0;
+        line-height: 1.5;
+      }
+      .vault-input-wrap {
+        position: relative;
+        margin-bottom: 12px;
+      }
+      .vault-input-wrap input {
+        width: 100%;
+        padding: 13px 46px 13px 18px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(192, 132, 252, 0.42);
+        background: rgba(5, 3, 10, 0.85);
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.95rem;
+        outline: none;
+      }
+      .vault-input-wrap input:focus {
+        border-color: #00e5ff;
+        box-shadow: 0 0 18px rgba(0, 229, 255, 0.3);
+      }
+      .vault-eye-btn {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: #f6d3c4;
+        font-size: 1.05rem;
+        cursor: pointer;
+      }
+      .vault-error-msg {
+        min-height: 22px;
+        font-size: 0.84rem;
+        color: #fda4af;
+        margin-bottom: 12px;
+      }
+      .vault-error-msg.info {
+        color: #7dd3fc;
+      }
+      .vault-enter-btn {
+        width: 100%;
+        padding: 13px 20px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg, #ff2e88, #9333ea, #00c8ff);
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.96rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(147, 51, 234, 0.42);
+      }
+      .vault-enter-btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .door-shake {
+        animation: modalShake 0.4s ease;
+      }
+      @keyframes modalShake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-8px); }
+        50% { transform: translateX(8px); }
+        75% { transform: translateX(-5px); }
+      }
+
+      /* ===== DECRYPTED FLAT DARK ROOM OVERLAY ===== */
+      .flat-room-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 4300;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(0, 229, 255, 0.09), transparent 42%),
+          radial-gradient(circle at 82% 20%, rgba(168, 85, 247, 0.12), transparent 45%),
+          radial-gradient(circle at 50% 90%, rgba(255, 46, 136, 0.1), transparent 45%),
+          #050309;
+        overflow-y: auto;
+        padding: 26px 20px 100px;
+      }
+      .flat-room-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .flat-room-header {
+        padding: 16px 20px;
+        border-radius: 22px;
+        background: rgba(14, 7, 22, 0.86);
+        border: 1px solid rgba(192, 132, 252, 0.34);
+        box-shadow: 0 0 30px rgba(147, 51, 234, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 26px;
+        position: sticky;
+        top: 10px;
+        z-index: 15;
+        backdrop-filter: blur(16px);
+      }
+      .room-head-info h2 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: #fff;
+      }
+      .room-head-info span {
+        font-size: 0.78rem;
+        color: #86efac;
+        font-weight: 600;
+      }
+      .room-head-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .glow-mode-btn {
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+        color: #e5d8eb;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+      .glow-mode-btn.active {
+        color: #fff;
+        border-color: #fff;
+        background: rgba(168, 85, 247, 0.32);
+        box-shadow: 0 0 14px rgba(192, 132, 252, 0.55);
+      }
+      .exit-flat-btn {
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(251, 113, 133, 0.6);
+        background: rgba(244, 63, 94, 0.22);
+        color: #fecdd3;
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .exit-flat-btn:hover {
+        background: rgba(244, 63, 94, 0.42);
+        color: #fff;
+      }
+
+      /* ===== NEON GLOW PHOTO CARDS ===== */
+      .dark-photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 28px;
+      }
+      .glow-photo-card {
+        --g-border: #ff2e88;
+        --g-border-2: #ff85c0;
+        --g-outer-1: rgba(255, 46, 136, 0.54);
+        --g-outer-2: rgba(255, 46, 136, 0.24);
+        --g-text: #ffd6e7;
+
+        border-radius: 22px;
+        padding: 3px;
+        background: linear-gradient(135deg, var(--g-border), var(--g-border-2), var(--g-border));
+        box-shadow: 0 0 18px var(--g-outer-1), 0 0 42px var(--g-outer-2);
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: neonPulseGlow 3.2s ease-in-out infinite;
+      }
+      .glow-photo-card[data-glow="blue"] {
+        --g-border: #00e5ff;
+        --g-border-2: #3b82f6;
+        --g-outer-1: rgba(0, 229, 255, 0.56);
+        --g-outer-2: rgba(59, 130, 246, 0.26);
+        --g-text: #bae6fd;
+      }
+      .glow-photo-card[data-glow="purple"] {
+        --g-border: #c084fc;
+        --g-border-2: #7e22ce;
+        --g-outer-1: rgba(192, 132, 252, 0.56);
+        --g-outer-2: rgba(126, 34, 206, 0.28);
+        --g-text: #e9d5ff;
+      }
+      .glow-photo-card[data-glow="pink"] {
+        --g-border: #ff2e88;
+        --g-border-2: #ff7ab6;
+        --g-outer-1: rgba(255, 46, 136, 0.56);
+        --g-outer-2: rgba(255, 122, 182, 0.26);
+        --g-text: #fbcfe8;
+      }
+      .glow-photo-card[data-glow="gold"] {
+        --g-border: #f5b942;
+        --g-border-2: #fde68a;
+        --g-outer-1: rgba(245, 185, 66, 0.58);
+        --g-outer-2: rgba(251, 191, 36, 0.28);
+        --g-text: #fef3c7;
+      }
+
+      @keyframes neonPulseGlow {
+        0%, 100% {
+          box-shadow: 0 0 14px var(--g-outer-1), 0 0 34px var(--g-outer-2);
+        }
+        50% {
+          box-shadow: 0 0 28px var(--g-outer-1), 0 0 64px var(--g-outer-2), 0 0 90px var(--g-outer-2);
+        }
+      }
+      .dark-photo-grid.pulse-off .glow-photo-card {
+        animation: none;
+      }
+      .glow-photo-card:hover {
+        transform: translateY(-7px) scale(1.02);
+      }
+      .glow-photo-inner {
+        background: #09050e;
+        border-radius: 19px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .glow-photo-frame {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: #120b1a;
+      }
+      .glow-photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .glow-photo-caption {
+        padding: 12px 14px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .glow-photo-caption h3 {
+        margin: 0;
+        font-size: 0.92rem;
+        color: #fff;
+      }
+      .glow-photo-caption span {
+        font-size: 0.72rem;
+        color: var(--g-text);
+      }
+
+      /* ===== FULLSCREEN LIGHTBOX ===== */
+      .dark-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 4600;
+        background: rgba(3, 2, 7, 0.95);
+        backdrop-filter: blur(14px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .dark-lightbox.open {
+        display: flex;
+      }
+      .lb-stage {
+        max-width: 900px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .lb-glow-wrap {
+        padding: 4px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #00e5ff, #c084fc, #ff2e88, #f5b942);
+        box-shadow: 0 0 38px rgba(192, 132, 252, 0.52), 0 0 80px rgba(0, 229, 255, 0.25);
+        max-height: 76vh;
+        display: flex;
+      }
+      .lb-glow-wrap img {
+        max-width: 100%;
+        max-height: 74vh;
+        border-radius: 18px;
+        object-fit: contain;
+        background: #06030a;
+      }
+      .lb-caption {
+        text-align: center;
+        color: #fff;
+        font-size: 0.98rem;
+      }
+      .lb-caption small {
+        display: block;
+        color: #f2c98a;
+        font-size: 0.8rem;
+        margin-top: 3px;
+      }
+      .lb-nav-row {
+        display: flex;
+        gap: 10px;
+      }
+      .lb-btn {
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      @media (max-width: 768px) {
+        .building-stage {
+          height: calc(100vh - 156px);
+          min-height: 460px;
+        }
+        .tower-hud-top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .floor-hud-rail {
+          right: 12px;
+          top: 54%;
+          gap: 12px;
+        }
+        .floor-arrow-btn {
+          width: 48px;
+          height: 48px;
+          font-size: 1.15rem;
+        }
+        .dark-photo-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+      }
+    </style>
+
+    <!-- 3D MULTI-FLOOR APARTMENT BUILDING STAGE -->
+    <section class="building-stage" id="buildingStage">
+      <canvas id="buildingCanvas"></canvas>
+
+      <div class="tower-hud-top">
+        <div class="tower-title-pill">
+
+          <strong>Areeba &amp; Saeed Residence</strong>
+        </div>
+        <div class="tower-status-pill" id="towerStatusPill">Floor 1 • Ground Level</div>
+      </div>
+
+      <!-- Floor Navigation Rail (Sirf UP / DOWN Arrows) -->
+      <div class="floor-hud-rail" id="floorHudRail" aria-label="Floor navigation">
+        <span class="floor-rail-label">Floors</span>
+        <button type="button" class="floor-btn" data-floor="3">F3</button>
+        <button type="button" class="floor-btn" data-floor="2">F2</button>
+        <button type="button" class="floor-btn active" data-floor="1">F1</button>
+        <button type="button" class="floor-arrow-btn" id="floorUpBtn" aria-label="Floor Up">▲</button>
+        <button type="button" class="floor-arrow-btn" id="floorDownBtn" aria-label="Floor Down">▼</button>
+      </div>
+
+      <!-- Hidden Dock Placeholder for Script Compatibility -->
+      <div class="flat-dock" aria-hidden="true">
+        <div class="flat-dock-hint" id="flatDockHint"></div>
+        <div class="flat-doors-row" id="flatDoorsRow"></div>
+      </div>
+    </section>
+
+    <!-- FLAT PASSWORD MODAL (REAL AES-256-GCM DECRYPTION) -->
+    <div class="flat-pass-modal hidden" id="flatPassModal" aria-hidden="true">
+      <div class="flat-pass-card" id="flatPassCard">
+        <button type="button" class="flat-pass-close" id="flatPassCloseBtn" aria-label="Close">✕</button>
+        <span class="flat-pass-badge" id="modalFlatBadge">FLAT 101 • AES-256</span>
+        <h2 id="modalFlatTitle">Enter Flat Password</h2>
+        <p id="modalFlatDesc">Is flat ki photos asli AES-256 encrypted hain — sahi password daalo aur door kholo 🔐</p>
+        <form id="flatUnlockForm" autocomplete="off">
+          <div class="vault-input-wrap">
+            <input
+              type="password"
+              id="flatPassInput"
+              placeholder="Enter this flat's secret password..."
+              autocomplete="new-password"
+              required
+            />
+            <button type="button" class="vault-eye-btn" id="flatPassEyeBtn" aria-label="Show Password">👁️</button>
+          </div>
+          <div class="vault-error-msg" id="flatPassMsg"></div>
+          <button type="submit" class="vault-enter-btn" id="flatEnterBtn">Decrypt &amp; Open Door 🔓</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- DECRYPTED FLAT DARK ROOM GALLERY -->
+    <section class="flat-room-overlay hidden" id="flatRoomOverlay">
+      <div class="flat-room-inner">
+        <div class="flat-room-header">
+          <div class="room-head-info">
+            <h2 id="roomHeading">Flat 101 • Decrypted Vault</h2>
+            <span id="roomSubInfo">🟢 AES-256 Unlocked • 0 Photos</span>
+          </div>
+          <div class="room-head-controls">
+            <button type="button" class="glow-mode-btn active" data-glow-mode="mix">✨ Mix</button>
+            <button type="button" class="glow-mode-btn" data-glow-mode="blue">💙 Blue</button>
+            <button type="button" class="glow-mode-btn" data-glow-mode="purple">💜 Purple</button>
+            <button type="button" class="glow-mode-btn" data-glow-mode="pink">💗 Pink</button>
+            <button type="button" class="glow-mode-btn" data-glow-mode="gold">💛 Gold</button>
+            <button type="button" class="glow-mode-btn active" id="roomPulseBtn">💫 Pulse: ON</button>
+            <button type="button" class="exit-flat-btn" id="exitFlatBtn">Exit &amp; Lock Flat 🔒</button>
+          </div>
+        </div>
+
+        <div class="dark-photo-grid" id="darkPhotoGrid"></div>
+      </div>
+    </section>
+
+    <!-- FULLSCREEN NEON LIGHTBOX -->
+    <div class="dark-lightbox" id="darkLightbox" aria-hidden="true">
+      <div class="lb-stage">
+        <div class="lb-glow-wrap">
+          <img id="lbImg" src="" alt="Decrypted Memory" />
+        </div>
+        <div class="lb-caption">
+          <span id="lbTitle"></span>
+          <small id="lbDate"></small>
+        </div>
+        <div class="lb-nav-row">
+          <button type="button" class="lb-btn" id="lbPrevBtn">← Prev</button>
+          <button type="button" class="lb-btn" id="lbCloseBtn">Close ✕</button>
+          <button type="button" class="lb-btn" id="lbNextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/building-vault.js"></script>
+  <script>
+    (function wireFloorArrows() {
+      const upBtn = document.getElementById("floorUpBtn");
+      const downBtn = document.getElementById("floorDownBtn");
+      const floorBtns = [...document.querySelectorAll("#floorHudRail .floor-btn[data-floor]")];
+      if (!upBtn || !downBtn || !floorBtns.length) return;
+
+      const floors = floorBtns
+        .map((b) => Number(b.dataset.floor))
+        .filter((n) => !Number.isNaN(n))
+        .sort((a, b) => a - b);
+
+      function getCurrentFloor() {
+        const active = document.querySelector("#floorHudRail .floor-btn.active[data-floor]");
+        return active ? Number(active.dataset.floor) : floors[0];
+      }
+
+      function syncButtons() {
+        const cur = getCurrentFloor();
+        const idx = floors.indexOf(cur);
+        downBtn.disabled = idx <= 0;
+        upBtn.disabled = idx === -1 || idx >= floors.length - 1;
+      }
+
+      function stepFloor(delta) {
+        const cur = getCurrentFloor();
+        const idx = floors.indexOf(cur);
+        const nextFloor = floors[idx + delta];
+        if (nextFloor === undefined) return;
+
+        if (typeof window.goToFloor === "function") {
+          window.goToFloor(nextFloor);
+        }
+        const targetBtn = document.querySelector(`#floorHudRail .floor-btn[data-floor="${nextFloor}"]`);
+        if (targetBtn) targetBtn.click();
+        setTimeout(syncButtons, 60);
+      }
+
+      upBtn.addEventListener("click", () => stepFloor(1));
+      downBtn.addEventListener("click", () => stepFloor(-1));
+
+      const rail = document.getElementById("floorHudRail");
+      if (rail) {
+        new MutationObserver(syncButtons).observe(rail, {
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["class"]
+        });
+      }
+      syncButtons();
+    })();
+  </script>
+</body>
+</html>

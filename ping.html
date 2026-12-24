@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mood Ping • Areeba &amp; Saeed 💓</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .ping-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+    .heart-beacon-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .heart-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(214, 90, 122, 0.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .heart-beacon-wrap.pulsing .heart-ring {
+      animation: pingWave 1.1s ease-out forwards;
+    }
+    .heart-beacon-wrap.pulsing .heart-ring:nth-child(2) {
+      animation-delay: 0.22s;
+    }
+    .heart-beacon-wrap.pulsing .heart-ring:nth-child(3) {
+      animation-delay: 0.44s;
+    }
+    @keyframes pingWave {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .heart-beacon-btn {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 2px solid rgba(246, 211, 196, 0.55);
+      background: radial-gradient(circle at 35% 30%, #f07b9b, #c23960 60%, #7d1b39);
+      color: #fff;
+      font-size: 3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 38px rgba(214, 90, 122, 0.55), inset 0 2px 12px rgba(255, 255, 255, 0.25);
+      animation: heartIdleBeat 2s ease-in-out infinite;
+      transition: transform 0.2s ease;
+      z-index: 2;
+    }
+    .heart-beacon-btn:active {
+      transform: scale(0.92);
+    }
+    @keyframes heartIdleBeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.08); }
+      32% { transform: scale(1); }
+      48% { transform: scale(1.05); }
+    }
+    .ping-status-box {
+      width: 100%;
+      max-width: 580px;
+      padding: 16px 22px;
+      text-align: center;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      color: var(--rose-gold-bright, #f6d3c4);
+    }
+    .ping-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+    }
+    .ping-mood-btn {
+      padding: 20px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--glass-border, rgba(232, 180, 160, 0.26));
+      background: rgba(27, 10, 20, 0.6);
+      color: #fff;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .ping-mood-btn:hover {
+      transform: translateY(-4px);
+      border-color: var(--rose-gold, #e8b4a0);
+      background: rgba(214, 90, 122, 0.22);
+    }
+    .ping-mood-emoji {
+      font-size: 2rem;
+    }
+    .ping-mood-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .ping-mood-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted, #d9bcc6);
+    }
+    .ping-custom-card {
+      width: 100%;
+      padding: 22px;
+      border-radius: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .ping-custom-input {
+      flex: 1 1 260px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border, rgba(232, 180, 160, 0.28));
+      background: rgba(10, 5, 9, 0.58);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .ping-custom-input:focus {
+      border-color: var(--rose-gold, #e8b4a0);
+    }
+    @media (max-width: 520px) {
+      .ping-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ping-custom-card .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="meri cutie pie">Our Journey</a></li>
+      <li><a href="proposal.html" class="nav-highlight">Proposal</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="open-when.html">Open When</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <section class="section-header">
+      <span class="section-tag">Instant Heart Signal</span>
+      <h1>One-Tap Mood Ping 💓</h1>
+      <p>Jab bhi mujhe kuch batana ho mera baccha, bas ek button dabao — seedha Saeed ke WhatsApp par signal chala jayega ❤️</p>
+    </section>
+
+    <section class="ping-wrap">
+      <div class="heart-beacon-wrap" id="heartBeaconWrap">
+        <span class="heart-ring"></span>
+        <span class="heart-ring"></span>
+        <span class="heart-ring"></span>
+        <button type="button" class="heart-beacon-btn" id="mainHeartPingBtn" aria-label="Send Heartbeat">
+          ❤️
+        </button>
+      </div>
+
+      <div class="glass-card ping-status-box" id="pingStatusBox">
+        Dil par tap karo ya neeche apna mood select karo, meri jaan ✨
+      </div>
+
+      <div class="ping-grid" id="pingGrid"></div>
+
+      <form class="glass-card ping-custom-card" id="pingCustomForm">
+        <input
+          type="text"
+          id="pingCustomInput"
+          class="ping-custom-input"
+          placeholder="Apna koi custom message likh kar direct ping karo..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Send Ping 💌</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Back to Home: <a href="index.html"><span>Home ❤️ →</span></a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/ping.js"></script>
+</body>
+</html>

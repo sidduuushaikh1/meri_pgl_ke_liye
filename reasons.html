@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why You &amp; Open When • Areeba &amp; Saeed ✨</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html" class="active">Why You</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <style>
+      /* ===== WHY YOU: 3D FLIP CARDS ===== */
+      .reasons-grid {
+        max-width: 1080px;
+        margin: 0 auto 56px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 22px;
+      }
+      .reason-card {
+        height: 235px;
+        perspective: 1100px;
+        cursor: pointer;
+      }
+      .reason-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transform-style: preserve-3d;
+      }
+      .reason-card:hover .reason-inner,
+      .reason-card.flipped .reason-inner {
+        transform: rotateY(180deg);
+      }
+      .reason-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 22px;
+        padding: 24px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .reason-front {
+        background: rgba(27, 10, 20, 0.64);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border, rgba(232, 180, 160, 0.28));
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+      }
+      .reason-num {
+        font-size: 0.74rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--gold-accent, #f2c98a);
+        font-weight: 700;
+      }
+      .reason-icon {
+        font-size: 2.5rem;
+      }
+      .reason-front h3 {
+        font-size: 1.15rem;
+        color: #fff;
+        margin: 0;
+      }
+      .reason-back {
+        transform: rotateY(180deg);
+        background: linear-gradient(145deg, rgba(156, 56, 90, 0.44), rgba(22, 8, 16, 0.92));
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1.5px solid var(--rose-gold, #e8b4a0);
+        box-shadow: 0 16px 38px rgba(214, 90, 122, 0.28);
+      }
+      .reason-back p {
+        font-size: 0.94rem;
+        line-height: 1.62;
+        color: #fff;
+        margin: 0;
+      }
+
+      /* ===== SECTION DIVIDER ===== */
+      .section-glow-divider {
+        max-width: 240px;
+        height: 2px;
+        margin: 10px auto 52px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, #ff4d94, #f2c98a, #ff4d94, transparent);
+        box-shadow: 0 0 16px rgba(255, 77, 148, 0.6);
+      }
+
+      /* ===== OPEN WHEN: MOOD ENVELOPES ===== */
+      .open-when-grid {
+        max-width: 1080px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px;
+      }
+      .envelope-card {
+        padding: 28px 22px;
+        border-radius: 22px;
+        text-align: center;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--glass-border, rgba(232, 180, 160, 0.28));
+        transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      }
+      .envelope-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #d65a7a, #f2c98a, #9c385a);
+        opacity: 0.75;
+      }
+      .envelope-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--rose-gold, #e8b4a0);
+        box-shadow: 0 16px 36px rgba(214, 90, 122, 0.26);
+      }
+      .env-emoji {
+        font-size: 2.5rem;
+      }
+      .env-tag {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(232, 180, 160, 0.14);
+        color: var(--gold-accent, #f2c98a);
+        font-weight: 600;
+      }
+      .envelope-card h3 {
+        font-size: 1.18rem;
+        color: #fff;
+        margin: 4px 0 0;
+      }
+      .envelope-card p {
+        font-size: 0.86rem;
+        color: var(--text-muted, #d9bcc6);
+        margin: 0 0 8px;
+        line-height: 1.5;
+      }
+      .env-open-pill {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--rose-deep, #d65a7a), #9c385a);
+        color: #fff;
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+
+      /* ===== ENVELOPE LETTER MODAL ===== */
+      .ow-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(8, 3, 7, 0.84);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 3500;
+      }
+      .ow-modal.open {
+        display: flex;
+      }
+      .ow-modal-card {
+        max-width: 560px;
+        width: 100%;
+        padding: 36px 28px;
+        border-radius: 26px;
+        text-align: center;
+        position: relative;
+        border: 1.5px solid var(--rose-gold, #e8b4a0);
+        max-height: 86vh;
+        overflow-y: auto;
+      }
+      .ow-close-btn {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(232, 180, 160, 0.35);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+      .ow-modal-emoji {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+      .ow-modal-card h2 {
+        font-size: 1.5rem;
+        color: var(--rose-gold-bright, #f6d3c4);
+        margin: 0 0 14px;
+      }
+      .ow-modal-body {
+        color: #fff;
+        font-size: 0.98rem;
+        line-height: 1.75;
+        white-space: pre-line;
+        margin: 0 0 20px;
+      }
+      .ow-modal-sign {
+        color: var(--gold-accent, #f2c98a);
+        font-weight: 600;
+        font-size: 0.96rem;
+      }
+
+      @media (max-width: 600px) {
+        .reason-card {
+          height: 215px;
+        }
+        .ow-modal-card {
+          padding: 28px 20px;
+        }
+      }
+    </style>
+
+    <!-- PART 1: WHY YOU -->
+    <section class="section-header">
+      <span class="section-tag">8 Reasons From My Heart</span>
+      <h1>Why I Love You ✨</h1>
+    </section>
+
+    <section class="reasons-grid" id="reasonsGrid"></section>
+
+    <div class="section-glow-divider"></div>
+
+    <!-- PART 2: OPEN WHEN -->
+    <section class="section-header">
+      <span class="section-tag">Letters For Every Mood</span>
+      <h1>Open When... 💌</h1>
+      <p>Jab bhi meri zaroorat lage mera baccha, apna mood select karo aur envelope kholo ❤️</p>
+    </section>
+
+    <section class="open-when-grid" id="openWhenGrid"></section>
+
+    <!-- Letter Modal -->
+    <div class="ow-modal" id="owModal" aria-hidden="true">
+      <div class="glass-card ow-modal-card">
+        <button type="button" class="ow-close-btn" id="owCloseBtn" aria-label="Close Letter">✕</button>
+        <div class="ow-modal-emoji" id="owModalEmoji">💌</div>
+        <h2 id="owModalTitle"></h2>
+        <p class="ow-modal-body" id="owModalBody"></p>
+        <div class="ow-modal-sign">— Hamesha Sirf Tumhara Saeed ❤️</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Next Page: <a href="diary.html"><span>Love Quiz 🎯 →</span></a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/reasons.js"></script>
+</body>
+</html>

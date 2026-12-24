@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dreams &amp; Promises • Areeba &amp; Saeed ✨</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dreams.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .dreams-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .dreams-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .dream-stat-card {
+      padding: 20px 14px;
+      text-align: center;
+    }
+    .dream-stat-card strong {
+      display: block;
+      font-size: 1.9rem;
+      color: var(--rose-gold-bright);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .dream-stat-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
+    }
+    .dreams-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(232, 180, 160, 0.14);
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+    .dreams-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose-deep), var(--gold-accent));
+      transition: width 0.4s ease;
+    }
+    .dream-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    .dream-input {
+      flex: 1 1 260px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(10, 5, 9, 0.55);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .dream-input:focus {
+      border-color: var(--rose-gold);
+    }
+    .dream-select {
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: #1b0a14;
+      color: var(--rose-gold-bright);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .dream-filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .dreams-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dream-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .dream-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose-gold);
+    }
+    .dream-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+    .dream-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--rose-gold);
+      background: transparent;
+      color: #fff;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.25s ease;
+    }
+    .dream-item.completed .dream-check {
+      background: linear-gradient(135deg, var(--rose-deep), #9c385a);
+      border-color: var(--rose-deep);
+    }
+    .dream-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .dream-text {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+    .dream-item.completed .dream-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.78;
+    }
+    .dream-cat-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(232, 180, 160, 0.14);
+      color: var(--rose-gold-bright);
+      letter-spacing: 0.5px;
+    }
+    .dream-delete {
+      background: rgba(255, 100, 120, 0.12);
+      border: 1px solid rgba(255, 120, 140, 0.3);
+      color: #ff9eb0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      transition: 0.25s ease;
+    }
+    .dream-delete:hover {
+      background: #c83e5b;
+      color: #fff;
+      border-color: #c83e5b;
+    }
+    .dreams-empty {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    @media (max-width: 600px) {
+      .dreams-stats {
+        gap: 10px;
+      }
+      .dream-stat-card strong {
+        font-size: 1.45rem;
+      }
+      .dream-form {
+        padding: 14px;
+      }
+      .dream-select,
+      .dream-form .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="meri cutie pie">Our Journey</a></li>
+      <li><a href="proposal.html" class="nav-highlight">Proposal</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="open-when.html">Open When</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+       <li><a href="mountain.html">Mountain</a></li>
+      <li><a href="dreams.html" class="active">Dreams</a></li>
+      <li><a href="diary.html">Diary &amp; Reel</a></li>
+      
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <section class="section-header">
+      <span class="section-tag">Future Together</span>
+      <h1>Our Bucket List &amp; Promises</h1>
+      <p>Saare sapne aur waade jo hume milkar poore karne hain — tick karo aur naye dreams add karo ✨</p>
+    </section>
+
+    <section class="dreams-wrap">
+      <div class="dreams-stats">
+        <div class="glass-card dream-stat-card">
+          <strong id="completedCount">0</strong>
+          <span>Completed</span>
+        </div>
+        <div class="glass-card dream-stat-card">
+          <strong id="totalCount">0</strong>
+          <span>Total Dreams</span>
+        </div>
+        <div class="glass-card dream-stat-card">
+          <strong id="progressPercent">0%</strong>
+          <span>Progress</span>
+        </div>
+      </div>
+
+      <div class="dreams-progress-track">
+        <div class="dreams-progress-fill" id="dreamsProgressBar"></div>
+      </div>
+
+      <form class="glass-card dream-form" id="dreamForm">
+        <input
+          type="text"
+          id="dreamInput"
+          class="dream-input"
+          placeholder="Naya dream ya promise likho..."
+          autocomplete="off"
+          required
+        />
+        <select id="dreamCategory" class="dream-select" aria-label="Dream Category">
+          <option value="Travel">✈️ Travel</option>
+          <option value="Dates">☕ Dates &amp; Moments</option>
+          <option value="Promise">💍 Promise</option>
+          <option value="Life Goals">🏡 Life Goals</option>
+          <option value="Cute">💖 Cute Things</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Add Dream +</button>
+      </form>
+
+      <div class="dream-filters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+        <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <div class="dreams-list" id="dreamsList"></div>
+      <div class="glass-card dreams-empty hidden" id="dreamsEmpty">
+        Is category mein abhi koi dream nahi hai — upar se naya dream add karo ✨
+      </div>
+    </section>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Next Page: <a href="forever.html"><span>Forever &amp; Always ♾️ →</span></a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/dreams.js"></script>
+</body>
+</html>

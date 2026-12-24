@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diary &amp; Quiz • Areeba &amp; Saeed 💖</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .feature-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 18px 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .panel-card {
+      padding: 26px 22px;
+      border-radius: 26px;
+      background: rgba(16, 8, 22, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 118, 174, 0.34);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+    }
+    .panel-card h2 {
+      margin: 0 0 6px;
+      color: var(--rose-gold-bright, #f6d3c4);
+      font-size: 1.45rem;
+    }
+    .panel-sub {
+      margin: 0 0 18px;
+      color: var(--text-muted, #d9bcc6);
+      font-size: 0.92rem;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .diary-form input,
+    .diary-form textarea,
+    .diary-lock-box input {
+      border-radius: 14px;
+      border: 1px solid rgba(232, 180, 160, 0.32);
+      background: rgba(10, 5, 14, 0.72);
+      color: #fff;
+      font-family: inherit;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .diary-lock-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .diary-form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .diary-form textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+    .diary-entries {
+      display: grid;
+      gap: 12px;
+    }
+    .diary-entry {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #f5b942;
+    }
+    .diary-entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      color: #f2c98a;
+    }
+    .diary-entry p {
+      margin: 0;
+      color: #fff;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #f2c98a;
+      margin-bottom: 12px;
+    }
+    .quiz-question {
+      font-size: 1.15rem;
+      color: #fff;
+      margin: 0 0 14px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .quiz-option-btn {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(232, 180, 160, 0.32);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+    .quiz-option-btn.correct {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.2);
+    }
+    .quiz-option-btn.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.2);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      <li><a href="diary.html" class="active">Diary &amp; Quiz</a></li>
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <div class="feature-wrap">
+      <!-- 1. SECRET DIARY -->
+      <section class="panel-card" id="diarySection">
+        <h2>📓 Secret Digital Diary</h2>
+        <p class="panel-sub">Alag diary password se locked — entries sirf is browser ke localStorage mein save hongi.</p>
+
+        <div class="diary-lock-box" id="diaryLockBox">
+          <input type="password" id="diaryPassInput" placeholder="Diary PIN / password..." autocomplete="off" />
+          <button type="button" class="btn btn-primary" id="diaryUnlockBtn">Unlock Diary 🔓</button>
+          <button type="button" class="btn btn-secondary" id="diarySetPassBtn">Set / Change PIN</button>
+        </div>
+        <p class="panel-sub" id="diaryStatusMsg" style="margin-top:10px;"></p>
+
+        <div class="hidden" id="diaryWorkspace">
+          <div class="controls-row" style="margin:0 0 16px;">
+            <button type="button" class="btn btn-secondary" id="diaryLockNowBtn">Lock Diary 🔒</button>
+          </div>
+
+          <form class="diary-form" id="diaryForm">
+            <input type="text" id="diaryTitle" placeholder="Entry title (e.g. Late night call)" required />
+            <textarea id="diaryBody" placeholder="Aaj ka dil ka haal likho..." required></textarea>
+            <button type="submit" class="btn btn-primary">Save Entry 💾</button>
+          </form>
+
+          <div class="diary-entries" id="diaryEntries"></div>
+        </div>
+      </section>
+
+      <!-- 2. LOVE QUIZ -->
+      <section class="panel-card" id="quizSection">
+        <h2>💘 Love Quiz</h2>
+        <p class="panel-sub">Kitna jaanti ho hamari kahani? Sawaalon ke jawab do aur score dekho.</p>
+        <div class="quiz-top">
+          <span id="quizProgress">Question 1 of 4</span>
+          <span id="quizScore">Score: 0</span>
+        </div>
+        <p class="quiz-question" id="quizQuestion">Loading...</p>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="controls-row">
+          <button type="button" class="btn btn-primary" id="nextQuestionBtn">Next Question →</button>
+          <button type="button" class="btn btn-secondary" id="restartQuizBtn">Play Again 🔄</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Made with ❤️ by Saeed for Meri Jaan, Areeba
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script>
+    (function initDiaryAndQuizPage() {
+      const diaryForm = document.getElementById("diaryForm");
+      if (!diaryForm) return;
+
+      if (typeof window.__cleanupDiaryPage === "function") {
+        window.__cleanupDiaryPage();
+      }
+
+      // ---- DIARY ----
+      const PASS_KEY = "areeba_diary_pin_hash";
+      const ENTRIES_KEY = "areeba_diary_entries_v1";
+
+      const lockBox = document.getElementById("diaryLockBox");
+      const workspace = document.getElementById("diaryWorkspace");
+      const passInput = document.getElementById("diaryPassInput");
+      const unlockBtn = document.getElementById("diaryUnlockBtn");
+      const setPassBtn = document.getElementById("diarySetPassBtn");
+      const lockNowBtn = document.getElementById("diaryLockNowBtn");
+      const statusMsg = document.getElementById("diaryStatusMsg");
+      const titleInput = document.getElementById("diaryTitle");
+      const bodyInput = document.getElementById("diaryBody");
+      const entriesEl = document.getElementById("diaryEntries");
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      async function hashPin(pin) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pin));
+        return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function loadEntries() {
+        try {
+          return JSON.parse(localStorage.getItem(ENTRIES_KEY) || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function renderEntries() {
+        if (!entriesEl) return;
+        const list = loadEntries();
+        entriesEl.innerHTML = list.length
+          ? list
+              .map(
+                (entry) => `
+                  <article class="diary-entry">
+                    <div class="diary-entry-head">
+                      <strong>${escapeHtml(entry.title)}</strong>
+                      <span>${escapeHtml(entry.date)}</span>
+                    </div>
+                    <p>${escapeHtml(entry.body)}</p>
+                  </article>
+                `
+              )
+              .join("")
+          : `<p class="panel-sub">Abhi koi entry nahi hai — pehli entry likho.</p>`;
+      }
+
+      const onUnlockClick = async () => {
+        const pin = (passInput?.value || "").trim();
+        const savedHash = localStorage.getItem(PASS_KEY);
+        if (!pin) return;
+
+        if (!savedHash) {
+          localStorage.setItem(PASS_KEY, await hashPin(pin));
+          if (statusMsg) statusMsg.textContent = "Naya diary PIN set ho gaya aur diary unlock hai.";
+        } else if ((await hashPin(pin)) !== savedHash) {
+          if (statusMsg) statusMsg.textContent = "Galat diary password.";
+          return;
+        } else if (statusMsg) {
+          statusMsg.textContent = "";
+        }
+        if (passInput) passInput.value = "";
+        lockBox?.classList.add("hidden");
+        workspace?.classList.remove("hidden");
+        renderEntries();
+      };
+
+      const onSetPassClick = async () => {
+        const pin = (passInput?.value || "").trim();
+        if (pin.length < 4) {
+          if (statusMsg) statusMsg.textContent = "Kam se kam 4 characters ka naya PIN type karo.";
+          return;
+        }
+        localStorage.setItem(PASS_KEY, await hashPin(pin));
+        if (passInput) passInput.value = "";
+        if (statusMsg) statusMsg.textContent = "Diary PIN update ho gaya.";
+      };
+
+      const onLockNowClick = () => {
+        workspace?.classList.add("hidden");
+        lockBox?.classList.remove("hidden");
+      };
+
+      const onFormSubmit = (e) => {
+        e.preventDefault();
+        const list = loadEntries();
+        list.unshift({
+          title: (titleInput?.value || "").trim(),
+          body: (bodyInput?.value || "").trim(),
+          date: new Date().toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          })
+        });
+        localStorage.setItem(ENTRIES_KEY, JSON.stringify(list));
+        if (titleInput) titleInput.value = "";
+        if (bodyInput) bodyInput.value = "";
+        renderEntries();
+      };
+
+      unlockBtn?.addEventListener("click", onUnlockClick);
+      setPassBtn?.addEventListener("click", onSetPassClick);
+      lockNowBtn?.addEventListener("click", onLockNowClick);
+      diaryForm.addEventListener("submit", onFormSubmit);
+
+      // ---- QUIZ ----
+      const QUESTIONS = [
+        {
+  q: "Hamari pehli proper conversation kis topic par hui thi?",
+  options: ["Studies", "Family", "Random baatein", "Future plans"],
+  answer: 3
+},
+{
+  q: "Hum dono mein se pehle sorry kaun bolta hai?",
+  options: ["Saeed", "Areeba", "Dono", "Koi nahi"],
+  answer: 0
+},
+{
+  q: "Hamari sabse memorable chat kaunsi thi?",
+  options: ["First conversation", "Late night chat", "Funny conversation", "Special day chat"],
+  answer: 1
+},
+{
+  q: "Areeba ko sabse zyada kya pasand hai?",
+  options: ["Surprises", "Long conversations", "Travelling", "Gifts"],
+  answer: 0
+},
+{
+  q: "Jab hum dono naraz hote hain toh kya karte hai?",
+  options: ["Ek dusre ko samajhte he", "Ignore karte he", "Ego dikhate he", "Baat band karte he"],
+  answer: 2
+},
+{
+  q: "Hamari friendship ki sabse special baat kya hai?",
+  options: ["Trust", "Understanding", "Memories", "All of these"],
+  answer: 2
+},
+{
+  q: "Agar humari friendship par movie bane toh uska naam kya hoga?",
+  options: ["Our Story", "Two Souls", "Forever Memories", "Unexpected Bond"],
+  answer: 3
+},
+{
+  q: "Hum dono ke beech sabse important cheez kya hai?",
+  options: ["Trust", "Respect", "Honesty", "All of these"],
+  answer: 2
+}
+      ];
+
+      const progressEl = document.getElementById("quizProgress");
+      const scoreEl = document.getElementById("quizScore");
+      const questionEl = document.getElementById("quizQuestion");
+      const optionsEl = document.getElementById("quizOptions");
+      const nextQBtn = document.getElementById("nextQuestionBtn");
+      const restartQBtn = document.getElementById("restartQuizBtn");
+
+      let qIdx = 0;
+      let score = 0;
+      let locked = false;
+
+      function renderQuiz() {
+        const item = QUESTIONS[qIdx] || QUESTIONS[0];
+        locked = false;
+        if (progressEl) progressEl.textContent = `Question ${qIdx + 1} of ${QUESTIONS.length}`;
+        if (scoreEl) scoreEl.textContent = `Score: ${score}`;
+        if (questionEl) questionEl.textContent = item.q;
+        if (!optionsEl) return;
+
+        optionsEl.innerHTML = "";
+        item.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            if (locked) return;
+            locked = true;
+            [...optionsEl.children].forEach((b) => (b.disabled = true));
+            if (i === item.answer) {
+              score += 1;
+              btn.classList.add("correct");
+            } else {
+              btn.classList.add("wrong");
+              optionsEl.children[item.answer]?.classList.add("correct");
+            }
+            if (scoreEl) scoreEl.textContent = `Score: ${score}`;
+          });
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      const onNextQ = () => {
+        if (qIdx < QUESTIONS.length - 1) {
+          qIdx += 1;
+          renderQuiz();
+        } else if (questionEl) {
+          questionEl.textContent = `Quiz Complete! Final Score: ${score} / ${QUESTIONS.length} 💖`;
+          if (optionsEl) optionsEl.innerHTML = "";
+        }
+      };
+
+      const onRestartQ = () => {
+        qIdx = 0;
+        score = 0;
+        renderQuiz();
+      };
+
+      nextQBtn?.addEventListener("click", onNextQ);
+      restartQBtn?.addEventListener("click", onRestartQ);
+      renderQuiz();
+
+      if (sessionStorage.getItem("love_unlocked") === "true") {
+        document.getElementById("musicPill")?.classList.remove("hidden");
+      }
+
+      window.__cleanupDiaryPage = () => {
+        unlockBtn?.removeEventListener("click", onUnlockClick);
+        setPassBtn?.removeEventListener("click", onSetPassClick);
+        lockNowBtn?.removeEventListener("click", onLockNowClick);
+        diaryForm.removeEventListener("submit", onFormSubmit);
+        nextQBtn?.removeEventListener("click", onNextQ);
+        restartQBtn?.removeEventListener("click", onRestartQ);
+      };
+    })();
+  </script>
+</body>
+</html>

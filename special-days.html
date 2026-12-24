@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Days • Areeba &amp; Saeed 🎂</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="special-days.html" class="active">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="open-when.html">Open When</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+       <li><a href="mountain.html">Mountain</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header> 
+
+  <main class="page-main">
+    <style>
+      .sd-clock-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 28px;
+      }
+      .sd-clock-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        color: var(--rose-gold-bright, #f6d3c4);
+      }
+      .sd-clock-pill strong {
+        color: #fff;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Countdowns Grid */
+      .sd-grid {
+        max-width: 1060px;
+        margin: 0 auto 42px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+      .sd-card {
+        padding: 24px 20px;
+        border-radius: 22px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+      .sd-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--rose-gold, #e8b4a0);
+      }
+      .sd-card.highlight {
+        border: 1.5px solid rgba(242, 201, 138, 0.5);
+        background: linear-gradient(145deg, rgba(156, 56, 90, 0.28), rgba(27, 10, 20, 0.78));
+      }
+      .sd-icon {
+        font-size: 2.2rem;
+      }
+      .sd-card h3 {
+        font-size: 1.12rem;
+        color: #fff;
+        margin: 0;
+      }
+      .sd-date {
+        font-size: 0.8rem;
+        color: var(--gold-accent, #f2c98a);
+        letter-spacing: 0.6px;
+      }
+      .sd-timer {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(10, 5, 9, 0.52);
+        border: 1px solid rgba(232, 180, 160, 0.22);
+        color: #fff;
+        font-size: 0.94rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Story Chapters Box */
+      .sd-story-card {
+        max-width: 760px;
+        margin: 0 auto 30px;
+        padding: 32px 26px;
+        border-radius: 26px;
+        text-align: center;
+        border: 1px solid rgba(232, 180, 160, 0.32);
+      }
+      .story-step-tag {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: rgba(232, 180, 160, 0.14);
+        border: 1px solid rgba(232, 180, 160, 0.3);
+        color: var(--gold-accent, #f2c98a);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .story-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .story-dot {
+        width: 28px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(232, 180, 160, 0.22);
+        transition: 0.25s ease;
+      }
+      .story-dot.active {
+        background: linear-gradient(90deg, #ff4d94, #f2c98a);
+        box-shadow: 0 0 10px rgba(255, 77, 148, 0.65);
+      }
+      .story-scene-text {
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #fff;
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 0 22px;
+      }
+      .story-controls {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* One Important Question Box */
+      .sd-question-card {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 36px 26px;
+        border-radius: 26px;
+        text-align: center;
+        border: 1.5px solid rgba(255, 118, 174, 0.38);
+        background: linear-gradient(145deg, rgba(156, 56, 90, 0.24), rgba(20, 7, 15, 0.86));
+      }
+      .question-kicker {
+        display: inline-block;
+        font-size: 0.78rem;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--gold-accent, #f2c98a);
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+      .sd-question-card h2 {
+        font-size: clamp(1.5rem, 4vw, 2.1rem);
+        color: #fff;
+        margin: 0 0 8px;
+      }
+      .question-sub {
+        font-size: 0.94rem;
+        color: var(--text-muted, #d9bcc6);
+        margin: 0 0 24px;
+      }
+      .yes-no-arena {
+        position: relative;
+        min-height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .yes-always-btn {
+        padding: 13px 28px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg, #ff2e88, #b8326a);
+        color: #fff;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(255, 46, 136, 0.4);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        z-index: 2;
+      }
+      .yes-always-btn:hover {
+        transform: scale(1.06);
+        box-shadow: 0 14px 32px rgba(255, 46, 136, 0.55);
+      }
+      .no-runaway-btn {
+        padding: 12px 26px;
+        border-radius: 999px;
+        border: 1px solid rgba(232, 180, 160, 0.35);
+        background: rgba(255, 255, 255, 0.08);
+        color: #f6d3c4;
+        font-family: inherit;
+        font-size: 0.96rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.22s ease, left 0.22s ease, top 0.22s ease;
+        z-index: 2;
+      }
+      .yes-answer-msg {
+        margin-top: 20px;
+        padding: 18px 20px;
+        border-radius: 18px;
+        background: rgba(74, 222, 128, 0.14);
+        border: 1px solid rgba(74, 222, 128, 0.42);
+        color: #fff;
+        font-size: 1rem;
+        line-height: 1.6;
+        display: none;
+      }
+      .yes-answer-msg.show {
+        display: block;
+      }
+      .no-tease-note {
+        margin-top: 12px;
+        font-size: 0.85rem;
+        color: #fda4af;
+        min-height: 20px;
+      }
+
+      @media (max-width: 600px) {
+        .sd-story-card,
+        .sd-question-card {
+          padding: 24px 18px;
+        }
+      }
+    </style>
+
+    <section class="section-header">
+      <span class="section-tag">Dates Close To My Heart</span>
+      <h1>Our Special Days 🎂💍</h1>
+      <p>Har khaas din ka live countdown, hamare 4 chapters, aur ek sabse zaroori sawaal meri jaan ke liye ✨</p>
+    </section>
+
+    <!-- Live Countdowns -->
+    <section class="sd-grid">
+      <article class="glass-card sd-card highlight">
+        <span class="sd-icon">💍</span>
+        <h3>Proposal Anniversary</h3>
+        <span class="sd-date">14 May • 11:34 AM</span>
+        <div class="sd-timer" id="cdProposal">0d : 00h : 00m : 00s</div>
+      </article>
+
+      <article class="glass-card sd-card">
+        <span class="sd-icon">🤝</span>
+        <h3>Friendship Day</h3>
+        <span class="sd-date">05 May • 5:50 PM</span>
+        <div class="sd-timer" id="cdFriendship">0d : 00h : 00m : 00s</div>
+      </article>
+
+      <article class="glass-card sd-card">
+        <span class="sd-icon">🎂</span>
+        <h3>Areeba's Birthday</h3>
+        <span class="sd-date">07 August • 12:00 AM</span>
+        <div class="sd-timer" id="cdBirthday">0d : 00h : 00m : 00s</div>
+      </article>
+
+      <article class="glass-card sd-card">
+        <span class="sd-icon">🌙</span>
+        <h3>Monthly Anniversary</h3>
+        <span class="sd-date">Every 14th • 11:34 AM</span>
+        <div class="sd-timer" id="cdMonthly">0d : 00h : 00m : 00s</div>
+      </article>
+    </section>
+
+    <!-- 4-Chapter Story Replay -->
+    <section class="glass-card sd-story-card">
+      <span class="story-step-tag" id="storyChapterTag">Chapter 1 of 4</span>
+      <div class="story-dots" id="storyDots">
+        <span class="story-dot active"></span>
+        <span class="story-dot"></span>
+        <span class="story-dot"></span>
+        <span class="story-dot"></span>
+      </div>
+      <p class="story-scene-text" id="storySceneText">
+        Scene 1 • 05 May 2023, 5:50 PM — Humari dosti shuru hui. Tab nahi pata tha ki tum itni khaas ban jaogi.
+      </p>
+      <div class="story-controls">
+        <button type="button" class="btn btn-secondary" id="prevChapterBtn" style="display:none;">← Previous</button>
+        <button type="button" class="btn btn-primary" id="nextChapterBtn">Next Chapter →</button>
+      </div>
+    </section>
+
+    <!-- One Important Question -->
+    <section class="glass-card sd-question-card">
+      <span class="question-kicker">One Important Question</span>
+      <h2>Will You Still Say Yes, Areeba?</h2>
+      <p class="question-sub">Soch samajh kar button choose karna 😉</p>
+
+      <div class="yes-no-arena" id="yesNoArena">
+        <button type="button" class="yes-always-btn" id="yesAlwaysBtn">YES, Always 💍</button>
+        <button type="button" class="no-runaway-btn" id="noRunawayBtn">No</button>
+      </div>
+
+      <div class="no-tease-note" id="noTeaseNote"></div>
+      <div class="yes-answer-msg" id="yesAnswerMsg">
+        💖 Mujhe pata tha meri jaan! 14 May 2023 ko bhi tum meri thi, aaj bhi ho, aur hamesha meri rahogi — I love you so much mera baccha! 💍❤️
+      </div>
+    </section>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Next Page: <a href="memories.html"><span>Memories 📸 →</span></a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/special-days.js"></script>
+</body>
+</html>

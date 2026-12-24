@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Coupons • Areeba &amp; Saeed 🎟️</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .coupons-top-bar {
+      max-width: 1080px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+    }
+    .coupons-count {
+      font-size: 0.94rem;
+      color: var(--rose-gold-bright, #f6d3c4);
+    }
+    .coupons-count strong {
+      color: #fff;
+    }
+    .coupon-reset-btn {
+      background: rgba(232, 180, 160, 0.12);
+      border: 1px solid var(--glass-border, rgba(232, 180, 160, 0.25));
+      color: var(--rose-gold-bright, #f6d3c4);
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      transition: 0.25s ease;
+    }
+    .coupon-reset-btn:hover {
+      background: rgba(232, 180, 160, 0.24);
+      color: #fff;
+    }
+    .coupons-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .coupon-card {
+      position: relative;
+      padding: 26px 22px;
+      border-radius: 22px;
+      border: 1.5px dashed rgba(232, 180, 160, 0.42);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+    .coupon-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--rose-gold, #e8b4a0);
+    }
+    .coupon-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .coupon-icon {
+      font-size: 2.2rem;
+    }
+    .coupon-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(232, 180, 160, 0.14);
+      color: var(--rose-gold-bright, #f6d3c4);
+    }
+    .coupon-card h3 {
+      font-size: 1.25rem;
+      color: #fff;
+      margin: 6px 0;
+    }
+    .coupon-card p {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-muted, #d9bcc6);
+    }
+    .coupon-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(232, 180, 160, 0.22);
+    }
+    .coupon-validity {
+      font-size: 0.76rem;
+      color: var(--rose-gold, #e8b4a0);
+    }
+    .coupon-claim-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--rose-deep, #d65a7a), #9c385a);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .coupon-claim-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 20px rgba(214, 90, 122, 0.4);
+    }
+    .coupon-card.redeemed {
+      opacity: 0.78;
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+    .coupon-card.redeemed .coupon-claim-btn {
+      background: rgba(74, 222, 128, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+    }
+    .coupon-stamp {
+      position: absolute;
+      top: 18px;
+      right: -28px;
+      transform: rotate(28deg);
+      background: rgba(74, 222, 128, 0.22);
+      border: 1.5px solid #4ade80;
+      color: #86efac;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 36px;
+      pointer-events: none;
+      display: none;
+    }
+    .coupon-card.redeemed .coupon-stamp {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="meri cutie pie">Our Journey</a></li>
+      <li><a href="proposal.html" class="nav-highlight">Proposal</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="open-when.html">Open When</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      
+      <li><a href="coupons.html" class="active">Coupons</a></li>
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <section class="section-header">
+      <span class="section-tag">VIP Passes For Junnuuu</span>
+      <h1>Love Coupons 🎟️</h1>
+      <p>Koi bhi coupon kabhi bhi redeem karo — mai bina kisi bahane ke poora karne ki koshish kruga ❤️</p>
+    </section>
+
+    <div class="glass-card coupons-top-bar">
+      <span class="coupons-count">Redeemed: <strong id="redeemedCount">0 / 8</strong></span>
+      <button type="button" class="coupon-reset-btn" id="resetCouponsBtn">Reset All Coupons ↺</button>
+    </div>
+
+    <section class="coupons-grid" id="couponsGrid"></section>
+  </main>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Next Surprise: <a href="love-jar.html"><span>Magic Love Jar 🫙 →</span></a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/coupons.js"></script>
+</body>
+</html>

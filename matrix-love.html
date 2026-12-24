@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Are My Forever • Areeba &amp; Saeed</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050208;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .overlay-controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .ctrl-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 118, 174, 0.55);
+      background: rgba(16, 6, 22, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #ffd6e7;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 118, 174, 0.28);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+<audio id="loveAudio" src="assets/music/1.mp3" preload="auto" loop></audio>
+
+  <div class="overlay-controls">
+    <button type="button" class="ctrl-btn" id="backBtn">← Back</button>
+    <button type="button" class="ctrl-btn" id="songBtn">♪ Song</button>
+    <button type="button" class="ctrl-btn" id="replayBtn">Replay ↻</button>
+    
+  </div>
+
+
+  <script>
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    const replayBtn = document.getElementById("replayBtn");
+
+    // Sequence of texts (video jaisa countdown + words)
+    const SEQUENCE = [
+      { text: "3", duration: 1000, scale: 1.35 },
+      { text: "2", duration: 1000, scale: 1.35 },
+      { text: "1", duration: 1000, scale: 1.35 },
+      { text: "You", duration: 1400, scale: 1.0 },
+      { text: "Are", duration: 1400, scale: 1.0 },
+      { text: "My", duration: 1400, scale: 1.0 },
+      { text: "Jaan", duration: 1500, scale: 1.0 },
+      { text: "Areeba", duration: 1900, scale: 0.9 },
+      { text: "❤", duration: 4000, scale: 1.45, heart: true },
+      { text: "MERI PYARI AREEBA ❤️", duration: 2200, scale: 0.45 },
+      { text: "MERI ZINDAGI KA", duration: 2000, scale: 0.45 },
+      { text: "EK KHUBSURAT ", duration: 2800, scale: 0.30 },
+      { text: "HISSA BAN GAYI ❤️", duration: 2000, scale: 0.45 },
+    ];
+
+    const MATRIX_CHARS = "01LOVEAREBASAEED♥*+";
+    const FONT_SIZE = 15;
+
+    let W = 0;
+    let H = 0;
+    let columns = 0;
+    let drops = [];
+    let particles = [];
+    let stepIndex = 0;
+    let stepTimer = null;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      columns = Math.floor(W / FONT_SIZE);
+      drops = Array.from({ length: columns }, () => Math.random() * (H / FONT_SIZE));
+    }
+
+    // Offscreen canvas se text/heart ko glowing dot-matrix coordinates mein convert karta hai
+    function getTargetPoints(item) {
+      const off = document.createElement("canvas");
+      const octx = off.getContext("2d");
+      off.width = W;
+      off.height = H;
+
+      const baseSize = Math.min(W * 0.24, H * 0.34, 240);
+      const fontSize = Math.round(baseSize * (item.scale || 1));
+
+      octx.clearRect(0, 0, W, H);
+      octx.fillStyle = "#ffffff";
+      octx.textAlign = "center";
+      octx.textBaseline = "middle";
+
+      if (item.heart) {
+        // Proper symmetrical heart shape
+        const size = Math.min(W, H) * 0.014;
+        const cx = W / 2;
+        const cy = H / 2 - size * 1.5;
+        const pts = [];
+        for (let t = 0; t < Math.PI * 2; t += 0.06) {
+          for (let r = 0.22; r <= 1; r += 0.16) {
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y =
+              -(
+                13 * Math.cos(t) -
+                5 * Math.cos(2 * t) -
+                2 * Math.cos(3 * t) -
+                Math.cos(4 * t)
+              );
+            pts.push({ x: cx + x * size * r, y: cy + y * size * r });
+          }
+        }
+        return pts;
+      }
+
+      octx.font = `900 ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+      octx.fillText(item.text, W / 2, H / 2);
+
+      const data = octx.getImageData(0, 0, W, H).data;
+      const gap = W < 600 ? 7 : 9;
+      const pts = [];
+
+      for (let y = 0; y < H; y += gap) {
+        for (let x = 0; x < W; x += gap) {
+          const alpha = data[(y * W + x) * 4 + 3];
+          if (alpha > 140) {
+            pts.push({ x, y });
+          }
+        }
+      }
+      return pts;
+    }
+
+    function morphTo(item) {
+      const targets = getTargetPoints(item);
+      const isHeart = Boolean(item.heart);
+
+      // Add new particles if needed
+      while (particles.length < targets.length) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: 0,
+          vy: 0,
+          tx: W / 2,
+          ty: H / 2,
+          size: W < 600 ? 2.4 : 3.2,
+          alpha: 0,
+          active: true,
+          color: "#fff5fa"
+        });
+      }
+
+      // Shuffle targets slightly for cooler scatter effect
+      for (let i = targets.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [targets[i], targets[j]] = [targets[j], targets[i]];
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (i < targets.length) {
+          p.tx = targets[i].x;
+          p.ty = targets[i].y;
+          p.active = true;
+          p.color = isHeart
+            ? i % 3 === 0
+              ? "#ff85b8"
+              : "#ff4f9a"
+            : i % 5 === 0
+              ? "#ffc2de"
+              : "#fff7fb";
+        } else {
+          // Extra particles gently scatter away
+          p.tx = Math.random() * W;
+          p.ty = Math.random() * H;
+          p.active = false;
+        }
+      }
+    }
+
+    function runSequence() {
+      clearTimeout(stepTimer);
+      stepIndex = 0;
+
+      const next = () => {
+        if (stepIndex >= SEQUENCE.length) return;
+        const current = SEQUENCE[stepIndex];
+        morphTo(current);
+        stepIndex += 1;
+        if (stepIndex < SEQUENCE.length) {
+          stepTimer = setTimeout(next, current.duration);
+        }
+      };
+
+      next();
+    }
+
+    function drawMatrixRain() {
+      // Soft dark trail
+      ctx.fillStyle = "rgba(7, 2, 11, 0.14)";
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.font = `600 ${FONT_SIZE}px monospace`;
+
+      for (let i = 0; i < drops.length; i++) {
+        const char = MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)];
+        const x = i * FONT_SIZE;
+        const y = drops[i] * FONT_SIZE;
+
+        // Pink / rose-gold / bright white rain mix
+        const pick = Math.random();
+        if (pick > 0.92) {
+          ctx.fillStyle = "#ffffff";
+        } else if (pick > 0.5) {
+          ctx.fillStyle = "rgba(255, 105, 180, 0.72)";
+        } else {
+          ctx.fillStyle = "rgba(196, 80, 145, 0.42)";
+        }
+
+        ctx.fillText(char, x, y);
+
+        if (y > H && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i] += 0.15 + Math.random() * 0.15;
+      }
+    }
+
+    function drawParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const dx = p.tx - p.x;
+        const dy = p.ty - p.y;
+
+        // Spring-smooth movement
+        p.vx = p.vx * 0.8 + dx * 0.085;
+        p.vy = p.vy * 0.8 + dy * 0.085;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const targetAlpha = p.active ? 1 : 0;
+        p.alpha += (targetAlpha - p.alpha) * 0.09;
+
+        if (p.alpha < 0.03) continue;
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = "#ff66ad";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function animate() {
+      drawMatrixRain();
+      drawParticles();
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", () => {
+      resize();
+      if (stepIndex > 0 && stepIndex <= SEQUENCE.length) {
+        morphTo(SEQUENCE[stepIndex - 1]);
+      }
+    });
+
+    replayBtn.addEventListener("click", runSequence);
+    const backBtn = document.getElementById("backBtn");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+       if (backBtn) {
+  backBtn.addEventListener("click", () => {
+    window.location.href = "./index.html";
+  });
+}
+      });
+    }
+
+    resize();
+    animate();
+    runSequence();
+    const loveAudio = document.getElementById("loveAudio");
+    const songBtn = document.getElementById("songBtn");
+    if (loveAudio) {
+  loveAudio.volume = 0.7;
+  loveAudio.play().catch(error => {
+    console.log("Autoplay blocked:", error);
+  });
+}
+    const TRACKS = Array.from({ length: 16 }, (_, i) => `assets/music/${i + 1}.mp3`);
+    let trackIdx = 10; // 1.mp3 (0-based index)
+
+    function syncSongButton() {
+      if (!songBtn || !loveAudio) return;
+      songBtn.textContent = loveAudio.paused ? "♪ Song" : "❚❚ Pause";
+    }
+
+    async function playLoveSong() {
+      if (!loveAudio) return;
+      if (!loveAudio.src) loveAudio.src = TRACKS[trackIdx];
+      try {
+        await loveAudio.play();
+      } catch (_) {}
+      syncSongButton();
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "index.html";
+        }
+      });
+    }
+
+    if (songBtn && loveAudio) {
+      songBtn.addEventListener("click", () => {
+        if (loveAudio.paused) {
+          playLoveSong();
+        } else {
+          loveAudio.pause();
+          syncSongButton();
+        }
+      });
+
+      window.nextLoveSong = () => {
+        trackIdx = (trackIdx + 1) % TRACKS.length;
+        loveAudio.src = TRACKS[trackIdx];
+        playLoveSong();
+      };
+
+      loveAudio.addEventListener("play", syncSongButton);
+      loveAudio.addEventListener("pause", syncSongButton);
+    }
+
+    replayBtn.addEventListener("click", () => {
+      if (loveAudio) {
+        loveAudio.currentTime = 0;
+        playLoveSong();
+      }
+    });
+
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.target === songBtn) return;
+        if (loveAudio && loveAudio.paused) playLoveSong();
+      },
+      { once: true }
+    );
+  </script>
+</body>
+</html>

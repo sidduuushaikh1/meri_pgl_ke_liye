@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open When • Areeba & Saeed 💌</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <script>
+    if (sessionStorage.getItem("love_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/open-when.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div id="hearts-container"></div>
+  <div id="confetti-container"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">Areeba &amp; Saeed ❤️</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="meri cutie pie">Our Journey</a></li>
+      <li><a href="proposal.html" class="nav-highlight">Proposal</a></li>
+      <li><a href="special-days.html">Special Days</a></li>
+      <li><a href="memories.html">Memories</a></li>
+      <li><a href="reasons.html">Why You</a></li>
+      <li><a href="open-when.html" class="active">Open When</a></li>
+      <li><a href="diary.html">Love Quiz</a></li>
+      <li><a href="dreams.html">Dreams</a></li>
+      <li><a href="forever.html">Forever</a></li>
+      <li><a href="diary.html">Diary &amp; Reel</a></li>
+      <li><button type="button" class="lock-btn" id="lockBtn">Lock 🔒</button></li>
+    </ul>
+  </header>
+
+  <main class="page-main">
+    <section class="section-header">
+      <span class="section-tag">Little Mood Envelopes</span>
+      <h1>Open When...</h1>
+      <p>Jab bhi dil chahe ya kisi cheez ki yaad aaye, apna mood select karke envelope kholo 💌</p>
+    </section>
+
+    <section class="open-when-grid">
+      <button type="button" class="glass-card open-when-btn" data-note="miss">
+        <span class="ow-icon">🥺</span>
+        <strong>You Miss Me</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="angry">
+        <span class="ow-icon">😤</span>
+        <strong>You're Angry With Me</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="sleep">
+        <span class="ow-icon">🌙</span>
+        <strong>You Can't Sleep</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="low">
+        <span class="ow-icon">🌧️</span>
+        <strong>You Feel Low</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="happy">
+        <span class="ow-icon">✨</span>
+        <strong>You're Super Happy</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="reminder">
+        <span class="ow-icon">💖</span>
+        <strong>You Need a Reminder</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="anniversary">
+        <span class="ow-icon">💍</span>
+        <strong>It's 14 May</strong>
+        <span>Proposal Day note</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="birthday">
+        <span class="ow-icon">🎂</span>
+        <strong>It's 07 August</strong>
+        <span>Birthday note</span>
+      </button>
+
+      <!-- 8 New Cards -->
+      <button type="button" class="glass-card open-when-btn" data-note="friendship">
+        <span class="ow-icon">🤝</span>
+        <strong>It's 05 May</strong>
+        <span>Friendship Day note</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="fight">
+        <span class="ow-icon">💔</span>
+        <strong>We Had a Fight</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="overthink">
+        <span class="ow-icon">🌀</span>
+        <strong>You're Overthinking</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="stressed">
+        <span class="ow-icon">📚</span>
+        <strong>You're Tired or Stressed</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="bored">
+        <span class="ow-icon">😜</span>
+        <strong>You're Bored</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="doubt">
+        <span class="ow-icon">🤍</span>
+        <strong>You Doubt Yourself</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="hug">
+        <span class="ow-icon">🫂</span>
+        <strong>You Need a Hug</strong>
+        <span>Tap to open</span>
+      </button>
+
+      <button type="button" class="glass-card open-when-btn" data-note="future">
+        <span class="ow-icon">🏡</span>
+        <strong>You Think of Our Future</strong>
+        <span>Tap to open</span>
+      </button>
+    </section>
+  </main>
+
+  <div class="ow-modal" id="owModal" aria-hidden="true">
+    <div class="glass-card ow-modal-card">
+      <button type="button" class="ow-close" id="owClose" aria-label="Close">✕</button>
+      <div class="ow-big-icon" id="owBigIcon">💌</div>
+      <h2 id="owTitle"></h2>
+      <p id="owText"></p>
+      <div class="ow-sign">Tumhara Saeed ❤️</div>
+    </div>
+  </div>
+
+  <div class="music-pill hidden" id="musicPill">
+    <div class="eq-bars paused" id="eqBars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pill-info">
+      <span class="pill-title" id="pillTitle">Our Song</span>
+      <span class="pill-artist" id="pillArtist">Loading...</span>
+    </div>
+    <div class="pill-controls">
+      <button type="button" class="pill-btn" id="pillPlayPause" aria-label="Play or Pause">▶</button>
+      <button type="button" class="pill-btn" id="pillNext" aria-label="Next Random Song">⏭</button>
+    </div>
+  </div>
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <footer class="footer">
+    Next Page: <a href="diary.html"><span>Cute Couple Quiz 🎮 →</span></a>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/music-player.js"></script>
+  <script src="assets/js/celebrations.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/open-when.js"></script>
+</body>
+</html>
