@@ -1,0 +1,105 @@
+.open-when-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.open-when-btn {
+  padding: 28px 20px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.open-when-btn:hover {
+  transform: translateY(-6px);
+  border-color: var(--rose-gold);
+}
+
+.ow-icon {
+  font-size: 2.2rem;
+}
+
+.open-when-btn strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--rose-gold-bright);
+}
+
+.open-when-btn span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ow-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(10, 5, 9, 0.9);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.ow-modal.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.ow-modal-card {
+  max-width: 490px;
+  width: 100%;
+  padding: 38px 28px;
+  text-align: center;
+  position: relative;
+}
+
+.ow-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+
+.ow-big-icon {
+  font-size: 3.1rem;
+  margin-bottom: 10px;
+}
+
+.ow-modal-card h3 {
+  font-size: 1.75rem;
+  color: var(--rose-gold-bright);
+  margin-bottom: 12px;
+}
+
+.ow-modal-card p {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.ow-sign {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.7rem;
+  color: var(--rose-gold);
+}
