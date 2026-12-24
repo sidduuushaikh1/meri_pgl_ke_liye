@@ -1,0 +1,138 @@
+.proposal-spotlight {
+  max-width: 920px;
+  margin: 0 auto 44px;
+  padding: 36px 26px;
+  text-align: center;
+  border-color: rgba(240, 201, 117, 0.45);
+  background: linear-gradient(155deg, rgba(240, 201, 117, 0.08), rgba(200, 90, 124, 0.08));
+}
+
+.moment-badge {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(240, 201, 117, 0.14);
+  border: 1px solid rgba(240, 201, 117, 0.45);
+  color: var(--gold);
+  font-size: 0.82rem;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+
+.daily-glow-banner {
+  display: none;
+  margin: 0 auto 18px;
+  max-width: 600px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(240, 201, 117, 0.2);
+  border: 1px solid var(--gold);
+  color: #fff8df;
+  font-weight: 500;
+  animation: heartbeat 1.6s infinite;
+}
+
+.daily-glow-banner.active {
+  display: block;
+}
+
+.proposal-counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.p-box {
+  background: rgba(10, 5, 9, 0.42);
+  border: 1px solid rgba(240, 201, 117, 0.3);
+  border-radius: 16px;
+  padding: 20px 10px;
+}
+
+.p-num {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.p-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.exact-age-line {
+  margin-top: 18px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.55rem;
+  color: var(--rose-gold-bright);
+}
+
+/* Cinematic Story Replay */
+.story-card {
+  max-width: 780px;
+  margin: 0 auto 44px;
+  padding: 34px 28px;
+  text-align: center;
+}
+
+.story-step-tag {
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.story-text {
+  font-size: 1.15rem;
+  min-height: 82px;
+  color: var(--text-main);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.35s ease;
+}
+
+/* Will You Still Say Yes? Game */
+.yes-game-card {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 38px 26px;
+  text-align: center;
+}
+
+.yes-game-card h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: var(--rose-gold-bright);
+  margin-bottom: 8px;
+}
+
+.game-arena {
+  position: relative;
+  height: 150px;
+  margin: 22px auto 0;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-no {
+  position: relative;
+  transition: left 0.2s ease, top 0.2s ease;
+}
+
+.yes-response {
+  margin-top: 14px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: var(--gold);
+  min-height: 36px;
+}

@@ -1,0 +1,61 @@
+@media (max-width: 1080px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 62px;
+    right: -100%;
+    width: 260px;
+    height: calc(100vh - 62px);
+    background: rgba(10, 5, 9, 0.98);
+    backdrop-filter: blur(18px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 22px;
+    gap: 15px;
+    overflow-y: auto;
+    border-left: 1px solid var(--glass-border);
+    transition: right 0.3s ease;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-links a {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .journey-hero-card,
+  .forever-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .counter-grid,
+  .proposal-counter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .page-main {
+    padding: 96px 5% 60px;
+  }
+
+  .login-card {
+    padding: 32px 20px;
+  }
+
+  .sd-timer {
+    gap: 6px;
+  }
+
+  .pill-info {
+    min-width: 96px;
+    max-width: 132px;
+  }
+}
