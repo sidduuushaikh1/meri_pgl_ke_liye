@@ -2,201 +2,409 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Love Video Animation</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #02060f;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
       overflow: hidden;
-      height: 100vh;
-      width: 100vw;
+      background: #02060f;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fff;
+      touch-action: manipulation;
+    }
+
+    body {
       display: flex;
       justify-content: center;
       align-items: center;
-      font-family: Georgia, "Times New Roman", serif;
-      color: #fff;
+    }
+
+    /* Responsive 9:16 Stage — PC par centered frame, Mobile par full screen fit */
+    .stage {
+      position: relative;
+      height: 100dvh;
+      width: 100vw;
+      max-width: calc(100dvh * 9 / 16);
+      max-height: calc(100vw * 16 / 9);
+      background: #020712;
+      box-shadow: 0 0 60px rgba(30, 120, 255, 0.25);
+      overflow: hidden;
     }
 
     canvas {
       display: block;
       width: 100%;
       height: 100%;
-      max-width: 540px;   /* 9:16 Reel / Shorts ratio feel */
-      max-height: 960px;
-      background: #020712;
-      box-shadow: 0 0 60px rgba(30, 120, 255, 0.2);
     }
 
+    /* Start / Setup Overlay */
     #controls {
-      position: fixed;
+      position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
       justify-content: center;
       align-items: center;
-      background: rgba(2, 6, 15, 0.88);
+      gap: 14px;
+      padding: 20px;
+      background: rgba(2, 6, 15, 0.92);
+      backdrop-filter: blur(6px);
       z-index: 10;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.35s ease;
+      text-align: center;
     }
-    #controls.hide { opacity: 0; pointer-events: none; }
-
-    button {
-      padding: 12px 28px;
-      font-size: 16px;
-      font-weight: 600;
-      border: 1px solid #4ea1ff;
-      border-radius: 30px;
-      background: linear-gradient(135deg, #0d2b5c, #1956b3);
-      color: #eaf4ff;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(78, 161, 255, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 30px rgba(100, 180, 255, 0.75);
-    }
-
-    #replayBtn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      padding: 8px 18px;
-      font-size: 13px;
+    #controls.hide {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s ease;
     }
-    #replayBtn.show { opacity: 0.85; pointer-events: auto; }
+
+    .title {
+      font-size: clamp(20px, 5vw, 26px);
+      color: #dcecff;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .inputs {
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(78, 161, 255, 0.45);
+      background: rgba(13, 30, 62, 0.75);
+      color: #eef6ff;
+      font-size: 14px;
+      outline: none;
+      text-align: center;
+    }
+    input[type="text"]:focus {
+      border-color: #7ec4ff;
+    }
+
+    .file-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: system-ui, -apple-system, sans-serif;
+      border: 1px dashed rgba(110, 178, 255, 0.65);
+      border-radius: 10px;
+      background: rgba(15, 38, 80, 0.55);
+      color: #cfe6ff;
+      cursor: pointer;
+    }
+    .file-btn input {
+      display: none;
+    }
+    .file-btn.loaded {
+      border-style: solid;
+      border-color: #54e0a0;
+      color: #c8ffea;
+    }
+
+    button.primary {
+      margin-top: 6px;
+      padding: 13px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: system-ui, -apple-system, sans-serif;
+      border: 1px solid #5aa8ff;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #0d2b5c, #1a5ec4);
+      color: #f0f7ff;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(78, 161, 255, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    button.primary:active {
+      transform: scale(0.96);
+    }
+
+    .hint {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      color: #8cb7f2;
+      line-height: 1.4;
+      max-width: 260px;
+    }
+
+    /* Minimal Replay Button */
+    #replayBtn {
+      position: absolute;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      right: 16px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-family: system-ui, -apple-system, sans-serif;
+      border: 1px solid rgba(110, 178, 255, 0.7);
+      border-radius: 24px;
+      background: rgba(8, 24, 54, 0.85);
+      color: #eaf4ff;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 5;
+    }
+    #replayBtn.show {
+      opacity: 0.92;
+      pointer-events: auto;
+    }
+
+    /* PC fullscreen toggle button (top-right, hidden on tiny screens if desired) */
+    #fsBtn {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-family: system-ui, -apple-system, sans-serif;
+      border: 1px solid rgba(110, 178, 255, 0.45);
+      border-radius: 16px;
+      background: rgba(4, 14, 34, 0.65);
+      color: #b7d7ff;
+      cursor: pointer;
+      z-index: 6;
+      opacity: 0.75;
+    }
+    #fsBtn:hover { opacity: 1; }
   </style>
 </head>
 <body>
 
-  <canvas id="scene"></canvas>
+  <div class="stage" id="stage">
+    <canvas id="scene"></canvas>
+    <button id="fsBtn" title="Fullscreen">⛶</button>
 
-  <div id="controls">
-    <button id="playBtn">Play Love Animation</button>
-    <span style="font-size:12px; color:#8fb8ff;">(Screen record ke liye F11 fullscreen use karein)</span>
+    <div id="controls">
+      <div class="title">Love Animation</div>
+
+      <div class="inputs">
+        <div class="row-2">
+          <input type="text" id="name1Input" value="Said" placeholder="Your Name" />
+          <input type="text" id="name2Input" value="My Love" placeholder="Partner Name" />
+        </div>
+
+        <label class="file-btn" id="eyesLabel">
+          <span>👁 Select Eyes Photo</span>
+          <input type="file" id="eyesFile" accept="image/*" />
+        </label>
+
+        <label class="file-btn" id="photoLabel">
+          <span>📸 Select Portrait Photo</span>
+          <input type="file" id="photoFile" accept="image/*" />
+        </label>
+
+        <label class="file-btn" id="musicLabel">
+          <span>🎵 Select Song (Optional)</span>
+          <input type="file" id="musicFile" accept="audio/*" />
+        </label>
+      </div>
+
+      <button class="primary" id="playBtn">Play Animation</button>
+      <button type="button" class="secondary" id="backBtn">Back</button>
+      <div class="hint">
+        Mobile & PC ready. Folder mein <b>eyes.jpg</b>, <b>photo.jpg</b> aur <b>song.mp3</b> rakhoge to auto-load bhi ho jayega.
+      </div>
+    </div>
+
+    <button id="replayBtn">↻ Replay</button>
   </div>
 
-  <button id="replayBtn">Replay</button>
   <audio id="bgMusic" src="song.mp3" preload="auto"></audio>
 
   <script>
-    // ========= YAHAN APNE NAAM AUR PHOTOS CHANGE KAREIN =========
-    const NAME_1 = "Said";          // Aapka naam
-    const NAME_2 = "My Love";       // Unka naam
-    const EYES_IMG_SRC  = "eyes.jpg";   // Top eyes photo
-    const PHOTO_IMG_SRC = "photo.jpg";  // Bottom portrait photo
-    // ===========================================================
-
+    const stage = document.getElementById("stage");
     const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d");
-    const W = (canvas.width = 720);
-    const H = (canvas.height = 1280);
 
+    const controls = document.getElementById("controls");
     const playBtn = document.getElementById("playBtn");
     const replayBtn = document.getElementById("replayBtn");
-    const controls = document.getElementById("controls");
+    const fsBtn = document.getElementById("fsBtn");
     const bgMusic = document.getElementById("bgMusic");
 
-    const phrases = [
-      "I love you", "Je t'aime", "Te amo", "Ich liebe dich",
-      "Ti amo", "Volim te", "Σ' αγαπώ", "Я тебя люблю",
-      "दोस्तत दारम", "دوستت دارم", "أحبك", "मैं तुमसे प्यार करता हूँ",
-      "मीरा", "Aarav", "Saranghae", "Aishiteru", "Eu te amo",
-      "Te iubesc", "Seni seviyorum", "Ik hou van jou", "Aku cinta kamu",
-      "Të dua", "Rakastan sinua", "Jeg elsker deg", "Is breá liom thú",
-      "Aš tave myliu", "Maite zaitut", "Люблю тебе", NAME_1, NAME_2
-    ];
+    const name1Input = document.getElementById("name1Input");
+    const name2Input = document.getElementById("name2Input");
+    const eyesFile = document.getElementById("eyesFile");
+    const photoFile = document.getElementById("photoFile");
+    const musicFile = document.getElementById("musicFile");
+    const eyesLabel = document.getElementById("eyesLabel");
+    const photoLabel = document.getElementById("photoLabel");
+    const musicLabel = document.getElementById("musicLabel");
 
-    // Preload images (fallback agar image missing ho to error na aaye)
+    // Logical internal resolution (9:16 crisp ratio for both PC & Mobile)
+    const W = 720;
+    const H = 1280;
+    canvas.width = W;
+    canvas.height = H;
+
+    let NAME_1 = name1Input.value.trim() || "Said";
+    let NAME_2 = name2Input.value.trim() || "My Love";
+
+    // Auto-load local files (if placed in same folder)
     const eyesImg = new Image();
-    eyesImg.src = EYES_IMG_SRC;
     let eyesLoaded = false;
-    eyesImg.onload = () => (eyesLoaded = true);
+    eyesImg.onload = () => {
+      eyesLoaded = true;
+      eyesLabel.classList.add("loaded");
+      eyesLabel.querySelector("span").textContent = "✓ Eyes Photo Ready";
+    };
+    eyesImg.src = "eyes.jpg";
 
     const photoImg = new Image();
-    photoImg.src = PHOTO_IMG_SRC;
     let photoLoaded = false;
-    photoImg.onload = () => (photoLoaded = true);
+    photoImg.onload = () => {
+      photoLoaded = true;
+      photoLabel.classList.add("loaded");
+      photoLabel.querySelector("span").textContent = "✓ Portrait Photo Ready";
+    };
+    photoImg.src = "photo.jpg";
 
-    // Offscreen canvas for blue text-wall texture
+    // Gallery / File picker support for Mobile & PC
+    function bindImagePicker(inputEl, imgEl, labelEl, doneText, onLoadFlag) {
+      inputEl.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        imgEl.onload = () => {
+          onLoadFlag(true);
+          labelEl.classList.add("loaded");
+          labelEl.querySelector("span").textContent = doneText;
+        };
+        imgEl.src = url;
+      });
+    }
+
+    bindImagePicker(eyesFile, eyesImg, eyesLabel, "✓ Eyes Photo Selected", (v) => (eyesLoaded = v));
+    bindImagePicker(photoFile, photoImg, photoLabel, "✓ Portrait Selected", (v) => (photoLoaded = v));
+
+    musicFile.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      bgMusic.src = URL.createObjectURL(file);
+      musicLabel.classList.add("loaded");
+      musicLabel.querySelector("span").textContent = "✓ Song Selected";
+    });
+
+    // Offscreen text wall texture
     const textCanvas = document.createElement("canvas");
     textCanvas.width = W;
     textCanvas.height = H;
     const tCtx = textCanvas.getContext("2d");
 
-    function buildTextWall(density = 1) {
+    function buildTextWall() {
+      const phrases = [
+        "I love you", "Je t'aime", "Te amo", "Ich liebe dich",
+        "Ti amo", "Volim te", "Σ' αγαπώ", "Я тебя люблю",
+        "دوستت دارم", "أحبك", "मैं तुमसे प्यार करता हूँ",
+        "Saranghae", "Aishiteru", "Eu te amo", "Te iubesc",
+        "Seni seviyorum", "Ik hou van jou", "Aku cinta kamu",
+        "Të dua", "Rakastan sinua", "Jeg elsker deg",
+        "Maite zaitut", "Люблю тебе", NAME_1, NAME_2
+      ];
+
       tCtx.fillStyle = "#020712";
       tCtx.fillRect(0, 0, W, H);
       tCtx.textAlign = "center";
       tCtx.textBaseline = "middle";
 
-      const rows = Math.floor(48 * density);
+      const rows = 46;
       const stepY = H / rows;
-
       for (let r = 0; r < rows; r++) {
         const y = r * stepY + stepY / 2;
-        let x = -40;
-        while (x < W + 80) {
+        let x = -30;
+        while (x < W + 60) {
           const text = phrases[Math.floor(Math.random() * phrases.length)];
-          const fontSize = 10 + Math.random() * (density < 0.7 ? 26 : 16);
+          const fontSize = 11 + Math.random() * 16;
           tCtx.font = `italic ${Math.random() > 0.5 ? "700" : "400"} ${fontSize}px Georgia, serif`;
           const glow = 0.35 + Math.random() * 0.65;
           tCtx.fillStyle = `rgba(${130 + Math.floor(glow * 120)}, ${185 + Math.floor(glow * 70)}, 255, ${0.4 + glow * 0.6})`;
           tCtx.fillText(text, x, y);
-          x += tCtx.measureText(text).width + 14 + Math.random() * 20;
+          x += tCtx.measureText(text).width + 14 + Math.random() * 18;
         }
       }
     }
-    buildTextWall(1);
 
-    // Sparkling particles for bottom portrait reveal
-    const particles = Array.from({ length: 420 }, () => ({
-      x: Math.random() * W,
-      y: H * 0.45 + Math.random() * H * 0.55,
-      size: 1 + Math.random() * 2.5,
-      speed: 0.4 + Math.random() * 1.4,
-      alpha: Math.random(),
-      phase: Math.random() * Math.PI * 2
-    }));
+    // Cover-fit image helper so mobile portrait / landscape photos never stretch
+    function drawImageCover(img, dx, dy, dw, dh) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = dw / dh;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
 
-    // Draw image with blue cinematic mosaic tint
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    }
+
     function drawBlueMosaicImage(img, dx, dy, dw, dh, alpha) {
       ctx.save();
       ctx.globalAlpha = alpha;
+      drawImageCover(img, dx, dy, dw, dh);
 
-      // Soft dark vignette mask
-      ctx.drawImage(img, dx, dy, dw, dh);
-
-      // Blue duotone tint
+      // Blue duotone wash
       ctx.globalCompositeOperation = "color";
       ctx.fillStyle = "#4fa3ff";
       ctx.fillRect(dx, dy, dw, dh);
 
-      // Subtle text-wall texture overlay
+      // Subtle glowing text overlay
       ctx.globalCompositeOperation = "screen";
       ctx.globalAlpha = alpha * 0.28;
       ctx.drawImage(textCanvas, dx, dy, dw, dh);
-
       ctx.restore();
     }
 
+    // Optimized particle count for smooth 60fps on both mobile & PC
+    const particles = Array.from({ length: 300 }, () => ({
+      x: Math.random() * W,
+      y: H * 0.45 + Math.random() * H * 0.55,
+      size: 1.1 + Math.random() * 2.4,
+      speed: 0.4 + Math.random() * 1.4,
+      phase: Math.random() * Math.PI * 2
+    }));
+
     let startTime = null;
     let rafId = null;
-    const TOTAL_DURATION = 7200; // 7.2 seconds
+    const TOTAL_DURATION = 7200;
 
     function render(timestamp) {
       if (!startTime) startTime = timestamp;
-      const t = timestamp - startTime; // ms
+      const t = timestamp - startTime;
 
       ctx.fillStyle = "#020712";
       ctx.fillRect(0, 0, W, H);
 
-      // PHASE 1: 0s - 2.6s (I love you -> multilingual text zoom wall)
+      // Phase 1: "I love you" -> Multilingual zoom wall
       if (t < 2600) {
         const p = t / 2600;
         const zoom = 1 + p * 0.35;
@@ -205,36 +413,33 @@
         ctx.translate(W / 2, H / 2);
         ctx.scale(1 / zoom, 1 / zoom);
         ctx.translate(-W / 2, -H / 2);
-
         if (p > 0.12) {
           ctx.globalAlpha = Math.min(1, (p - 0.12) * 1.7);
           ctx.drawImage(textCanvas, 0, 0);
         }
         ctx.restore();
 
-        // Center glowing "I love you"
         const fadeCenter = p < 0.72 ? 1 : Math.max(0, 1 - (p - 0.72) / 0.28);
         ctx.save();
         ctx.globalAlpha = fadeCenter;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.shadowColor = "#7ec4ff";
-        ctx.shadowBlur = 28;
+        ctx.shadowBlur = 26;
         ctx.fillStyle = "#f2f8ff";
         const scaleFont = 64 - p * 18;
         ctx.font = `700 ${scaleFont}px Georgia, serif`;
         ctx.fillText("I love you", W / 2, H / 2);
-        ctx.font = `italic 400 ${scaleFont * 0.55}px Georgia, serif`;
+        ctx.font = `italic 400 ${scaleFont * 0.52}px Georgia, serif`;
         ctx.fillStyle = "#a8d2ff";
         ctx.fillText(`${NAME_1}  &  ${NAME_2}`, W / 2, H / 2 + 56);
         ctx.restore();
       }
 
-      // PHASE 2: 2.3s - 7.2s (Top eyes reveal)
+      // Phase 2: Top eyes reveal
       if (t >= 2300) {
         const eyeProgress = Math.min(1, (t - 2300) / 1400);
 
-        // Background dim text wall texture
         ctx.save();
         ctx.globalAlpha = 0.22;
         ctx.drawImage(textCanvas, 0, 0);
@@ -243,17 +448,15 @@
         if (eyesLoaded) {
           drawBlueMosaicImage(eyesImg, 0, 20, W, 380, eyeProgress);
         } else {
-          // Placeholder glow agar eyes.jpg abhi add nahi ki hai
           ctx.save();
-          ctx.globalAlpha = eyeProgress * 0.6;
+          ctx.globalAlpha = eyeProgress * 0.65;
           ctx.fillStyle = "#8bc2ff";
           ctx.textAlign = "center";
-          ctx.font = "italic 26px Georgia, serif";
-          ctx.fillText("eyes.jpg yahan show hogi", W / 2, 200);
+          ctx.font = "italic 24px Georgia, serif";
+          ctx.fillText("Eyes photo yahan dikhegi", W / 2, 200);
           ctx.restore();
         }
 
-        // Top-to-bottom dark gradient blend under eyes
         const gradTop = ctx.createLinearGradient(0, 280, 0, 460);
         gradTop.addColorStop(0, "rgba(2,7,18,0)");
         gradTop.addColorStop(1, "rgba(2,7,18,0.98)");
@@ -261,27 +464,22 @@
         ctx.fillRect(0, 280, W, 180);
       }
 
-      // PHASE 3: 3.6s - 7.2s (Bottom portrait crystallize + particles)
+      // Phase 3: Bottom portrait crystallize + sparkles
       if (t >= 3600) {
         const p2 = Math.min(1, (t - 3600) / 2200);
 
         if (photoLoaded) {
-          const drawH = 680;
-          const drawW = 560;
-          const dx = (W - drawW) / 2;
-          const dy = H - drawH - 20;
-          drawBlueMosaicImage(photoImg, dx, dy, drawW, drawH, p2);
+          drawBlueMosaicImage(photoImg, 60, H - 700, W - 120, 680, p2);
         } else {
           ctx.save();
-          ctx.globalAlpha = p2 * 0.6;
+          ctx.globalAlpha = p2 * 0.65;
           ctx.fillStyle = "#8bc2ff";
           ctx.textAlign = "center";
-          ctx.font = "italic 26px Georgia, serif";
-          ctx.fillText("photo.jpg yahan show hogi", W / 2, H * 0.72);
+          ctx.font = "italic 24px Georgia, serif";
+          ctx.fillText("Portrait photo yahan dikhegi", W / 2, H * 0.72);
           ctx.restore();
         }
 
-        // Sparkling particles drifting into the portrait
         const sparkleFade = p2 < 0.85 ? 1 : (1 - p2) / 0.15;
         for (const pt of particles) {
           const glow = 0.4 + 0.6 * Math.sin(t * 0.008 + pt.phase);
@@ -300,19 +498,32 @@
     }
 
     function startAnimation() {
+      NAME_1 = name1Input.value.trim() || "Said";
+      NAME_2 = name2Input.value.trim() || "My Love";
+      buildTextWall();
+
       controls.classList.add("hide");
       replayBtn.classList.remove("show");
       startTime = null;
-      if (bgMusic) {
-        bgMusic.currentTime = 0;
-        bgMusic.play().catch(() => {}); // agar song.mp3 na ho to silently ignore
-      }
+
+      bgMusic.currentTime = 0;
+      bgMusic.play().catch(() => {});
+
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(render);
     }
 
     playBtn.addEventListener("click", startAnimation);
     replayBtn.addEventListener("click", startAnimation);
+
+    // Fullscreen toggle (works on PC & Android Chrome)
+    fsBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        stage.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
   </script>
 </body>
 </html>
