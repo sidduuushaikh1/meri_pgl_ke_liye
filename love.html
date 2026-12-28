@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Love Video Animation</title>
   <style>
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -14,22 +14,17 @@
 
     html, body {
       width: 100%;
-      height: 100%;
       height: 100dvh;
       overflow: hidden;
       background: #02060f;
       font-family: Georgia, "Times New Roman", serif;
       color: #fff;
       touch-action: manipulation;
-    }
-
-    body {
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    /* Responsive 9:16 Stage — PC par centered frame, Mobile par full screen fit */
     .stage {
       position: relative;
       height: 100dvh;
@@ -47,7 +42,6 @@
       height: 100%;
     }
 
-    /* Start / Setup Overlay */
     #controls {
       position: absolute;
       inset: 0;
@@ -127,10 +121,15 @@
       color: #c8ffea;
     }
 
-    button.primary {
+    .actions {
+      display: flex;
+      gap: 10px;
       margin-top: 6px;
-      padding: 13px 32px;
-      font-size: 16px;
+    }
+
+    button.primary {
+      padding: 12px 26px;
+      font-size: 15px;
       font-weight: 600;
       font-family: system-ui, -apple-system, sans-serif;
       border: 1px solid #5aa8ff;
@@ -139,9 +138,28 @@
       color: #f0f7ff;
       cursor: pointer;
       box-shadow: 0 0 22px rgba(78, 161, 255, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease;
     }
     button.primary:active {
+      transform: scale(0.96);
+    }
+
+    button.secondary, #backBtn {
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: system-ui, -apple-system, sans-serif;
+      border: 1px solid rgba(110, 178, 255, 0.55);
+      border-radius: 30px;
+      background: rgba(10, 26, 56, 0.85);
+      color: #dcecff;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    button.secondary:hover, #backBtn:hover {
+      border-color: #8bc4ff;
+    }
+    button.secondary:active, #backBtn:active {
       transform: scale(0.96);
     }
 
@@ -153,7 +171,6 @@
       max-width: 260px;
     }
 
-    /* Minimal Replay Button */
     #replayBtn {
       position: absolute;
       bottom: max(18px, env(safe-area-inset-bottom));
@@ -176,7 +193,6 @@
       pointer-events: auto;
     }
 
-    /* PC fullscreen toggle button (top-right, hidden on tiny screens if desired) */
     #fsBtn {
       position: absolute;
       top: max(14px, env(safe-area-inset-top));
@@ -226,14 +242,17 @@
         </label>
       </div>
 
-      <button class="primary" id="playBtn">Play Animation</button>
-      <button type="button" class="secondary" id="backBtn">Back</button>
+      <div class="actions">
+        <button type="button" class="primary" id="playBtn">Play Animation</button>
+        <button type="button" class="secondary" id="backBtn">Back</button>
+      </div>
+
       <div class="hint">
-        Mobile & PC ready. Folder mein <b>eyes.jpg</b>, <b>photo.jpg</b> aur <b>song.mp3</b> rakhoge to auto-load bhi ho jayega.
+        Mobile &amp; PC ready. Folder mein <b>JS.jpg</b>, <b>JA.jpg</b> aur <b>song.mp3</b> rakhoge to auto-load bhi ho jayega.
       </div>
     </div>
 
-    <button id="replayBtn">↻ Replay</button>
+    <button type="button" id="replayBtn">↻ Replay</button>
   </div>
 
   <audio id="bgMusic" src="song.mp3" preload="auto"></audio>
@@ -245,6 +264,7 @@
 
     const controls = document.getElementById("controls");
     const playBtn = document.getElementById("playBtn");
+    const backBtn = document.getElementById("backBtn");
     const replayBtn = document.getElementById("replayBtn");
     const fsBtn = document.getElementById("fsBtn");
     const bgMusic = document.getElementById("bgMusic");
@@ -258,7 +278,6 @@
     const photoLabel = document.getElementById("photoLabel");
     const musicLabel = document.getElementById("musicLabel");
 
-    // Logical internal resolution (9:16 crisp ratio for both PC & Mobile)
     const W = 720;
     const H = 1280;
     canvas.width = W;
@@ -267,7 +286,6 @@
     let NAME_1 = name1Input.value.trim() || "Said";
     let NAME_2 = name2Input.value.trim() || "My Love";
 
-    // Auto-load local files (if placed in same folder)
     const eyesImg = new Image();
     let eyesLoaded = false;
     eyesImg.onload = () => {
@@ -286,7 +304,6 @@
     };
     photoImg.src = "JA.jpg";
 
-    // Gallery / File picker support for Mobile & PC
     function bindImagePicker(inputEl, imgEl, labelEl, doneText, onLoadFlag) {
       inputEl.addEventListener("change", (e) => {
         const file = e.target.files[0];
@@ -312,7 +329,6 @@
       musicLabel.querySelector("span").textContent = "✓ Song Selected";
     });
 
-    // Offscreen text wall texture
     const textCanvas = document.createElement("canvas");
     textCanvas.width = W;
     textCanvas.height = H;
@@ -351,7 +367,6 @@
       }
     }
 
-    // Cover-fit image helper so mobile portrait / landscape photos never stretch
     function drawImageCover(img, dx, dy, dw, dh) {
       const imgRatio = img.width / img.height;
       const boxRatio = dw / dh;
@@ -372,19 +387,16 @@
       ctx.globalAlpha = alpha;
       drawImageCover(img, dx, dy, dw, dh);
 
-      // Blue duotone wash
       ctx.globalCompositeOperation = "color";
       ctx.fillStyle = "#4fa3ff";
       ctx.fillRect(dx, dy, dw, dh);
 
-      // Subtle glowing text overlay
       ctx.globalCompositeOperation = "screen";
       ctx.globalAlpha = alpha * 0.28;
       ctx.drawImage(textCanvas, dx, dy, dw, dh);
       ctx.restore();
     }
 
-    // Optimized particle count for smooth 60fps on both mobile & PC
     const particles = Array.from({ length: 300 }, () => ({
       x: Math.random() * W,
       y: H * 0.45 + Math.random() * H * 0.55,
@@ -404,7 +416,6 @@
       ctx.fillStyle = "#020712";
       ctx.fillRect(0, 0, W, H);
 
-      // Phase 1: "I love you" -> Multilingual zoom wall
       if (t < 2600) {
         const p = t / 2600;
         const zoom = 1 + p * 0.35;
@@ -436,7 +447,6 @@
         ctx.restore();
       }
 
-      // Phase 2: Top eyes reveal
       if (t >= 2300) {
         const eyeProgress = Math.min(1, (t - 2300) / 1400);
 
@@ -453,7 +463,7 @@
           ctx.fillStyle = "#8bc2ff";
           ctx.textAlign = "center";
           ctx.font = "italic 24px Georgia, serif";
-          ctx.fillText("Eyes photo yahan dikhegi", W / 2, 200);
+          ctx.fillText("JS.jpg yahan dikhegi", W / 2, 200);
           ctx.restore();
         }
 
@@ -464,7 +474,6 @@
         ctx.fillRect(0, 280, W, 180);
       }
 
-      // Phase 3: Bottom portrait crystallize + sparkles
       if (t >= 3600) {
         const p2 = Math.min(1, (t - 3600) / 2200);
 
@@ -476,7 +485,7 @@
           ctx.fillStyle = "#8bc2ff";
           ctx.textAlign = "center";
           ctx.font = "italic 24px Georgia, serif";
-          ctx.fillText("Portrait photo yahan dikhegi", W / 2, H * 0.72);
+          ctx.fillText("JA.jpg yahan dikhegi", W / 2, H * 0.72);
           ctx.restore();
         }
 
@@ -516,7 +525,13 @@
     playBtn.addEventListener("click", startAnimation);
     replayBtn.addEventListener("click", startAnimation);
 
-    // Fullscreen toggle (works on PC & Android Chrome)
+    backBtn.addEventListener("click", () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+      window.location.href = "index.html";
+    });
+
     fsBtn.addEventListener("click", () => {
       if (!document.fullscreenElement) {
         stage.requestFullscreen?.().catch(() => {});
