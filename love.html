@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love Video Animation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #02060f;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fff;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 540px;   /* 9:16 Reel / Shorts ratio feel */
+      max-height: 960px;
+      background: #020712;
+      box-shadow: 0 0 60px rgba(30, 120, 255, 0.2);
+    }
+
+    #controls {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      background: rgba(2, 6, 15, 0.88);
+      z-index: 10;
+      transition: opacity 0.4s ease;
+    }
+    #controls.hide { opacity: 0; pointer-events: none; }
+
+    button {
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 1px solid #4ea1ff;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #0d2b5c, #1956b3);
+      color: #eaf4ff;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(78, 161, 255, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(100, 180, 255, 0.75);
+    }
+
+    #replayBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 8px 18px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #replayBtn.show { opacity: 0.85; pointer-events: auto; }
+  </style>
+</head>
+<body>
+
+  <canvas id="scene"></canvas>
+
+  <div id="controls">
+    <button id="playBtn">Play Love Animation</button>
+    <span style="font-size:12px; color:#8fb8ff;">(Screen record ke liye F11 fullscreen use karein)</span>
+  </div>
+
+  <button id="replayBtn">Replay</button>
+  <audio id="bgMusic" src="song.mp3" preload="auto"></audio>
+
+  <script>
+    // ========= YAHAN APNE NAAM AUR PHOTOS CHANGE KAREIN =========
+    const NAME_1 = "Said";          // Aapka naam
+    const NAME_2 = "My Love";       // Unka naam
+    const EYES_IMG_SRC  = "eyes.jpg";   // Top eyes photo
+    const PHOTO_IMG_SRC = "photo.jpg";  // Bottom portrait photo
+    // ===========================================================
+
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    const W = (canvas.width = 720);
+    const H = (canvas.height = 1280);
+
+    const playBtn = document.getElementById("playBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const controls = document.getElementById("controls");
+    const bgMusic = document.getElementById("bgMusic");
+
+    const phrases = [
+      "I love you", "Je t'aime", "Te amo", "Ich liebe dich",
+      "Ti amo", "Volim te", "Σ' αγαπώ", "Я тебя люблю",
+      "दोस्तत दारम", "دوستت دارم", "أحبك", "मैं तुमसे प्यार करता हूँ",
+      "मीरा", "Aarav", "Saranghae", "Aishiteru", "Eu te amo",
+      "Te iubesc", "Seni seviyorum", "Ik hou van jou", "Aku cinta kamu",
+      "Të dua", "Rakastan sinua", "Jeg elsker deg", "Is breá liom thú",
+      "Aš tave myliu", "Maite zaitut", "Люблю тебе", NAME_1, NAME_2
+    ];
+
+    // Preload images (fallback agar image missing ho to error na aaye)
+    const eyesImg = new Image();
+    eyesImg.src = EYES_IMG_SRC;
+    let eyesLoaded = false;
+    eyesImg.onload = () => (eyesLoaded = true);
+
+    const photoImg = new Image();
+    photoImg.src = PHOTO_IMG_SRC;
+    let photoLoaded = false;
+    photoImg.onload = () => (photoLoaded = true);
+
+    // Offscreen canvas for blue text-wall texture
+    const textCanvas = document.createElement("canvas");
+    textCanvas.width = W;
+    textCanvas.height = H;
+    const tCtx = textCanvas.getContext("2d");
+
+    function buildTextWall(density = 1) {
+      tCtx.fillStyle = "#020712";
+      tCtx.fillRect(0, 0, W, H);
+      tCtx.textAlign = "center";
+      tCtx.textBaseline = "middle";
+
+      const rows = Math.floor(48 * density);
+      const stepY = H / rows;
+
+      for (let r = 0; r < rows; r++) {
+        const y = r * stepY + stepY / 2;
+        let x = -40;
+        while (x < W + 80) {
+          const text = phrases[Math.floor(Math.random() * phrases.length)];
+          const fontSize = 10 + Math.random() * (density < 0.7 ? 26 : 16);
+          tCtx.font = `italic ${Math.random() > 0.5 ? "700" : "400"} ${fontSize}px Georgia, serif`;
+          const glow = 0.35 + Math.random() * 0.65;
+          tCtx.fillStyle = `rgba(${130 + Math.floor(glow * 120)}, ${185 + Math.floor(glow * 70)}, 255, ${0.4 + glow * 0.6})`;
+          tCtx.fillText(text, x, y);
+          x += tCtx.measureText(text).width + 14 + Math.random() * 20;
+        }
+      }
+    }
+    buildTextWall(1);
+
+    // Sparkling particles for bottom portrait reveal
+    const particles = Array.from({ length: 420 }, () => ({
+      x: Math.random() * W,
+      y: H * 0.45 + Math.random() * H * 0.55,
+      size: 1 + Math.random() * 2.5,
+      speed: 0.4 + Math.random() * 1.4,
+      alpha: Math.random(),
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    // Draw image with blue cinematic mosaic tint
+    function drawBlueMosaicImage(img, dx, dy, dw, dh, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Soft dark vignette mask
+      ctx.drawImage(img, dx, dy, dw, dh);
+
+      // Blue duotone tint
+      ctx.globalCompositeOperation = "color";
+      ctx.fillStyle = "#4fa3ff";
+      ctx.fillRect(dx, dy, dw, dh);
+
+      // Subtle text-wall texture overlay
+      ctx.globalCompositeOperation = "screen";
+      ctx.globalAlpha = alpha * 0.28;
+      ctx.drawImage(textCanvas, dx, dy, dw, dh);
+
+      ctx.restore();
+    }
+
+    let startTime = null;
+    let rafId = null;
+    const TOTAL_DURATION = 7200; // 7.2 seconds
+
+    function render(timestamp) {
+      if (!startTime) startTime = timestamp;
+      const t = timestamp - startTime; // ms
+
+      ctx.fillStyle = "#020712";
+      ctx.fillRect(0, 0, W, H);
+
+      // PHASE 1: 0s - 2.6s (I love you -> multilingual text zoom wall)
+      if (t < 2600) {
+        const p = t / 2600;
+        const zoom = 1 + p * 0.35;
+
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(1 / zoom, 1 / zoom);
+        ctx.translate(-W / 2, -H / 2);
+
+        if (p > 0.12) {
+          ctx.globalAlpha = Math.min(1, (p - 0.12) * 1.7);
+          ctx.drawImage(textCanvas, 0, 0);
+        }
+        ctx.restore();
+
+        // Center glowing "I love you"
+        const fadeCenter = p < 0.72 ? 1 : Math.max(0, 1 - (p - 0.72) / 0.28);
+        ctx.save();
+        ctx.globalAlpha = fadeCenter;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = "#7ec4ff";
+        ctx.shadowBlur = 28;
+        ctx.fillStyle = "#f2f8ff";
+        const scaleFont = 64 - p * 18;
+        ctx.font = `700 ${scaleFont}px Georgia, serif`;
+        ctx.fillText("I love you", W / 2, H / 2);
+        ctx.font = `italic 400 ${scaleFont * 0.55}px Georgia, serif`;
+        ctx.fillStyle = "#a8d2ff";
+        ctx.fillText(`${NAME_1}  &  ${NAME_2}`, W / 2, H / 2 + 56);
+        ctx.restore();
+      }
+
+      // PHASE 2: 2.3s - 7.2s (Top eyes reveal)
+      if (t >= 2300) {
+        const eyeProgress = Math.min(1, (t - 2300) / 1400);
+
+        // Background dim text wall texture
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        ctx.drawImage(textCanvas, 0, 0);
+        ctx.restore();
+
+        if (eyesLoaded) {
+          drawBlueMosaicImage(eyesImg, 0, 20, W, 380, eyeProgress);
+        } else {
+          // Placeholder glow agar eyes.jpg abhi add nahi ki hai
+          ctx.save();
+          ctx.globalAlpha = eyeProgress * 0.6;
+          ctx.fillStyle = "#8bc2ff";
+          ctx.textAlign = "center";
+          ctx.font = "italic 26px Georgia, serif";
+          ctx.fillText("eyes.jpg yahan show hogi", W / 2, 200);
+          ctx.restore();
+        }
+
+        // Top-to-bottom dark gradient blend under eyes
+        const gradTop = ctx.createLinearGradient(0, 280, 0, 460);
+        gradTop.addColorStop(0, "rgba(2,7,18,0)");
+        gradTop.addColorStop(1, "rgba(2,7,18,0.98)");
+        ctx.fillStyle = gradTop;
+        ctx.fillRect(0, 280, W, 180);
+      }
+
+      // PHASE 3: 3.6s - 7.2s (Bottom portrait crystallize + particles)
+      if (t >= 3600) {
+        const p2 = Math.min(1, (t - 3600) / 2200);
+
+        if (photoLoaded) {
+          const drawH = 680;
+          const drawW = 560;
+          const dx = (W - drawW) / 2;
+          const dy = H - drawH - 20;
+          drawBlueMosaicImage(photoImg, dx, dy, drawW, drawH, p2);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = p2 * 0.6;
+          ctx.fillStyle = "#8bc2ff";
+          ctx.textAlign = "center";
+          ctx.font = "italic 26px Georgia, serif";
+          ctx.fillText("photo.jpg yahan show hogi", W / 2, H * 0.72);
+          ctx.restore();
+        }
+
+        // Sparkling particles drifting into the portrait
+        const sparkleFade = p2 < 0.85 ? 1 : (1 - p2) / 0.15;
+        for (const pt of particles) {
+          const glow = 0.4 + 0.6 * Math.sin(t * 0.008 + pt.phase);
+          ctx.fillStyle = `rgba(170, 220, 255, ${glow * sparkleFade * 0.9})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y - p2 * 40 * pt.speed, pt.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (t < TOTAL_DURATION) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        replayBtn.classList.add("show");
+      }
+    }
+
+    function startAnimation() {
+      controls.classList.add("hide");
+      replayBtn.classList.remove("show");
+      startTime = null;
+      if (bgMusic) {
+        bgMusic.currentTime = 0;
+        bgMusic.play().catch(() => {}); // agar song.mp3 na ho to silently ignore
+      }
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(render);
+    }
+
+    playBtn.addEventListener("click", startAnimation);
+    replayBtn.addEventListener("click", startAnimation);
+  </script>
+</body>
+</html>
