@@ -123,12 +123,14 @@
 
     .actions {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
       margin-top: 6px;
     }
 
     button.primary {
-      padding: 12px 26px;
+      padding: 12px 24px;
       font-size: 15px;
       font-weight: 600;
       font-family: system-ui, -apple-system, sans-serif;
@@ -168,7 +170,7 @@
       font-size: 11px;
       color: #8cb7f2;
       line-height: 1.4;
-      max-width: 260px;
+      max-width: 280px;
     }
 
     #replayBtn {
@@ -215,8 +217,7 @@
 
   <div class="stage" id="stage">
     <canvas id="scene"></canvas>
-    <button id="fsBtn" title="Fullscreen">⛶</button>
-    <button class="back" title="back">back</button>
+    <button type="button" id="fsBtn" title="Fullscreen">⛶</button>
 
     <div id="controls">
       <div class="title">Love Animation</div>
@@ -228,12 +229,12 @@
         </div>
 
         <label class="file-btn" id="eyesLabel">
-
+          <span>👁 Select Eyes Photo</span>
           <input type="file" id="eyesFile" accept="image/*" />
         </label>
 
         <label class="file-btn" id="photoLabel">
-          
+          <span>📸 Select Portrait Photo</span>
           <input type="file" id="photoFile" accept="image/*" />
         </label>
 
@@ -249,14 +250,14 @@
       </div>
 
       <div class="hint">
-        Mobile &amp; PC ready. Folder mein <b>JS.jpg</b>, <b>JA.jpg</b> aur <b>song.mp3</b> rakhoge to auto-load bhi ho jayega.
+        Auto-load path: <b>assets/image/JS.jpg</b> aur <b>assets/image/JA.jpg</b>. Audio: <b>assets/song.mp3</b>.
       </div>
     </div>
 
     <button type="button" id="replayBtn">↻ Replay</button>
   </div>
 
-  <audio id="bgMusic" src="song.mp3" preload="auto"></audio>
+  <audio id="bgMusic" src="assets/song.mp3" preload="auto"></audio>
 
   <script>
     const stage = document.getElementById("stage");
@@ -287,23 +288,50 @@
     let NAME_1 = name1Input.value.trim() || "Said";
     let NAME_2 = name2Input.value.trim() || "My Love";
 
+    function loadWithFallbacks(imgEl, paths, onReady) {
+      let idx = 0;
+      imgEl.onload = () => onReady();
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < paths.length) {
+          imgEl.src = paths[idx];
+        }
+      };
+      imgEl.src = paths[0];
+    }
+
     const eyesImg = new Image();
     let eyesLoaded = false;
-    eyesImg.onload = () => {
-      eyesLoaded = true;
-      eyesLabel.classList.add("loaded");
-      eyesLabel.querySelector("span").textContent = "✓ Eyes Photo Ready";
-    };
-    eyesImg.src = "JS.jpg";
+    loadWithFallbacks(
+      eyesImg,
+      ["assets/image/JS.jpg", "assets/JS.jpg", "JS.jpg"],
+      () => {
+        eyesLoaded = true;
+        eyesLabel.classList.add("loaded");
+        eyesLabel.querySelector("span").textContent = "✓ Eyes Photo Ready";
+      }
+    );
 
     const photoImg = new Image();
     let photoLoaded = false;
-    photoImg.onload = () => {
-      photoLoaded = true;
-      photoLabel.classList.add("loaded");
-      photoLabel.querySelector("span").textContent = "✓ Portrait Photo Ready";
-    };
-    photoImg.src = "JA.jpg";
+    loadWithFallbacks(
+      photoImg,
+      ["assets/image/JA.jpg", "assets/JA.jpg", "JA.jpg"],
+      () => {
+        photoLoaded = true;
+        photoLabel.classList.add("loaded");
+        photoLabel.querySelector("span").textContent = "✓ Portrait Photo Ready";
+      }
+    );
+
+    const audioFallbacks = ["assets/song.mp3", "song.mp3"];
+    let audioIdx = 0;
+    bgMusic.addEventListener("error", () => {
+      audioIdx += 1;
+      if (audioIdx < audioFallbacks.length) {
+        bgMusic.src = audioFallbacks[audioIdx];
+      }
+    });
 
     function bindImagePicker(inputEl, imgEl, labelEl, doneText, onLoadFlag) {
       inputEl.addEventListener("change", (e) => {
@@ -464,7 +492,7 @@
           ctx.fillStyle = "#8bc2ff";
           ctx.textAlign = "center";
           ctx.font = "italic 24px Georgia, serif";
-          ctx.fillText("JS.jpg", W / 2, 200);
+          ctx.fillText("assets/image/JS.jpg yahan dikhegi", W / 2, 200);
           ctx.restore();
         }
 
@@ -486,7 +514,7 @@
           ctx.fillStyle = "#8bc2ff";
           ctx.textAlign = "center";
           ctx.font = "italic 24px Georgia, serif";
-          ctx.fillText("JA.jpg", W / 2, H * 0.72);
+          ctx.fillText("assets/image/JA.jpg yahan dikhegi", W / 2, H * 0.72);
           ctx.restore();
         }
 
