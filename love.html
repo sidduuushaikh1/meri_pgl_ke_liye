@@ -216,6 +216,7 @@
   <div class="stage" id="stage">
     <canvas id="scene"></canvas>
     <button id="fsBtn" title="Fullscreen">⛶</button>
+    <button class="back" title="back">back</button>
 
     <div id="controls">
       <div class="title">Love Animation</div>
@@ -227,12 +228,12 @@
         </div>
 
         <label class="file-btn" id="eyesLabel">
-          <span>👁 Select Eyes Photo</span>
+
           <input type="file" id="eyesFile" accept="image/*" />
         </label>
 
         <label class="file-btn" id="photoLabel">
-          <span>📸 Select Portrait Photo</span>
+          
           <input type="file" id="photoFile" accept="image/*" />
         </label>
 
@@ -463,7 +464,7 @@
           ctx.fillStyle = "#8bc2ff";
           ctx.textAlign = "center";
           ctx.font = "italic 24px Georgia, serif";
-          ctx.fillText("JS.jpg yahan dikhegi", W / 2, 200);
+          ctx.fillText("JS.jpg", W / 2, 200);
           ctx.restore();
         }
 
@@ -485,7 +486,7 @@
           ctx.fillStyle = "#8bc2ff";
           ctx.textAlign = "center";
           ctx.font = "italic 24px Georgia, serif";
-          ctx.fillText("JA.jpg yahan dikhegi", W / 2, H * 0.72);
+          ctx.fillText("JA.jpg", W / 2, H * 0.72);
           ctx.restore();
         }
 
